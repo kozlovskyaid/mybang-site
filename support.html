@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Mybang</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6; color: #333; background: #f5f5f7; padding: 20px;
+        }
+        .container {
+            max-width: 800px; margin: 0 auto; background: white; padding: 40px;
+            border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 2em; margin-bottom: 10px; color: #1d1d1f; }
+        .subtitle { color: #86868b; margin-bottom: 30px; }
+        h2 { font-size: 1.3em; margin-top: 30px; margin-bottom: 15px; color: #1d1d1f; }
+        p, li { color: #515154; margin-bottom: 12px; }
+        ul { padding-left: 20px; }
+        .faq-item { background: #f5f5f7; padding: 20px; border-radius: 10px; margin: 15px 0; }
+        .faq-item h3 { color: #1d1d1f; margin-bottom: 10px; font-size: 1.1em; }
+        .faq-item p { margin: 0; }
+        .contact-box {
+            background: linear-gradient(135deg, #fa5a6b, #d9388c);
+            padding: 30px; border-radius: 12px; margin: 30px 0; text-align: center;
+        }
+        .contact-box h2 { color: white; margin-top: 0; }
+        .contact-box p { color: rgba(255,255,255,0.9); }
+        .contact-box a {
+            display: inline-block; background: white; color: #d9388c;
+            padding: 12px 30px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; margin-top: 10px;
+        }
+        .contact-box a:hover { background: #f0f0f0; }
+        a { color: #d9388c; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .footer {
+            margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e5e5;
+            color: #86868b; font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Support</h1>
+        <p class="subtitle">Mybang for iOS</p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <h3>Which banks can I link?</h3>
+            <p>European banks reachable through <a href="https://enablebanking.com">Enable Banking</a>, including Revolut and BBVA. Coverage is decided by Enable Banking and by each bank, so the list you see while linking is the current one for the country you pick.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Do I have to link a bank to use Mybang?</h3>
+            <p>Linking is optional. Voice entry, the widget, the Control Center button and manual entry all work on their own — a linked bank simply saves you the typing.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How do I set up bank access?</h3>
+            <p>Create a free application at <a href="https://enablebanking.com">enablebanking.com</a> and link your own accounts in their portal — their free "restricted production" tier covers exactly this. Then in Mybang go to Settings → Linked banks → Set up bank access and paste the application ID and the private key. "Check the key" signs a test token locally before anything is saved. After that, link a bank, sign in on the bank's own page, and refresh.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Where do my bank credentials go?</h3>
+            <p>You sign in on your bank's own page, so your banking password stays between you and your bank. The Enable Banking application ID and private key you enter are held in this device's Keychain, marked so they stay on this device. The app signs its own requests and talks to the API directly.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Will refreshing a bank duplicate my transactions?</h3>
+            <p>Each bank transaction is matched on the bank's own reference, so a repeated sync updates the row that is already there rather than adding a second copy of it.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How does voice entry work?</h3>
+            <p>Tap "Say it" and describe the expense — "spent twelve forty on groceries at Mercadona". iOS transcribes the audio on your device, and Mybang reads the text on your device to work out the amount, the merchant and the category. The entry is shown for you to review before it is saved. Apple Intelligence makes the parsing a little smarter; without it, a built-in parser handles the same phrases.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What does the widget do?</h3>
+            <p>It shows the month total and your top categories, and carries one-tap amounts you configure yourself — handy for logging cash without opening the app. There is also a Control Center button and Siri phrases for the same thing.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>A transaction landed in the wrong category. Can I fix it?</h3>
+            <p>Yes — open the transaction and pick the right category. Mybang remembers that choice for the same merchant next time.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Why does a total differ from my bank's app?</h3>
+            <p>Usually pending transactions: a payment can change amount or date between the moment it appears and the moment it settles. Mybang marks pending rows, and corrects them on the next refresh. Your bank's statement is the authoritative record.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Can I get my data out?</h3>
+            <p>Settings → Export as CSV shares your whole ledger as a CSV file — every transaction with its amount, date, merchant, category and account.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How do I erase everything or disconnect a bank?</h3>
+            <p>Settings → Erase all transactions clears the ledger. Settings → Linked banks lets you disconnect a bank, which also revokes the consent at the bank itself. Deleting the app removes the ledger it stored on your device.</p>
+        </div>
+
+        <div class="contact-box">
+            <h2>Need More Help?</h2>
+            <p>Questions, bug reports and feature ideas are all welcome.</p>
+            <a href="mailto:kozlovskyaid@icloud.com">Contact Support</a>
+        </div>
+
+        <h2>App Information</h2>
+        <ul>
+            <li><strong>Version:</strong> 1.0</li>
+            <li><strong>Requires:</strong> iOS 26.0 or later</li>
+        </ul>
+
+        <div class="footer">
+            <p><a href="index.html">Home</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</body>
+</html>

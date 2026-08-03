@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mybang — bank transactions arrive on their own</title>
+    <meta name="description" content="Mybang is a personal finance tracker for iPhone. European bank transactions arrive on their own; cash goes in by voice or one tap on a widget. Your ledger is stored on your device.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(180deg, #fa5a6b 0%, #d9388c 55%, #7a33b8 100%);
+            min-height: 100vh;
+        }
+        .hero { text-align: center; padding: 60px 20px 40px; color: white; }
+        .app-icon {
+            width: 120px; height: 120px; border-radius: 27px;
+            margin: 0 auto 30px; display: block;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+        }
+        h1 { font-size: 2.5em; margin-bottom: 15px; font-weight: 700; }
+        .tagline { font-size: 1.2em; opacity: 0.92; margin-bottom: 10px; max-width: 640px; margin-left: auto; margin-right: auto; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+        .shots {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px; padding: 10px 0 30px;
+        }
+        .shots img {
+            width: 100%; height: auto; border-radius: 18px; display: block;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+        .card {
+            background: white; border-radius: 16px; padding: 40px;
+            margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .feature { text-align: center; }
+        .feature-icon { font-size: 40px; margin-bottom: 15px; }
+        .feature h3 { font-size: 1.1em; margin-bottom: 8px; color: #1d1d1f; }
+        .feature p { font-size: 0.95em; color: #86868b; }
+        .privacy-note { text-align: center; color: #b3245f; background: #fdeef4;
+            border-radius: 12px; padding: 18px 24px; font-weight: 500; }
+        .requires { text-align: center; color: rgba(255,255,255,0.85); font-size: 0.9em; padding: 20px 20px 0; }
+        .links { text-align: center; padding: 20px; }
+        .links a { color: rgba(255,255,255,0.9); text-decoration: none; margin: 0 15px; font-size: 0.95em; }
+        .links a:hover { color: white; text-decoration: underline; }
+        h2 { text-align: center; margin-bottom: 30px; color: #1d1d1f; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <img class="app-icon" src="icon.png" alt="Mybang app icon">
+        <h1>Mybang</h1>
+        <p class="tagline">Bank transactions arrive on their own. Cash goes in by voice, or one tap on a widget.</p>
+        <!-- App Store badge goes here after release -->
+    </div>
+
+    <div class="container">
+        <div class="shots">
+            <img src="shots/01-overview.jpg" alt="Overview: this month's spending with a category donut chart and one-tap entry buttons">
+            <img src="shots/02-history.jpg" alt="History: transactions grouped by day, with bank-sourced and pending rows marked">
+            <img src="shots/03-quickadd.jpg" alt="Quick entry sheet: keypad, category chips and a note field">
+            <img src="shots/04-settings.jpg" alt="Settings: linked banks, theme and main currency, CSV export and About">
+        </div>
+
+        <div class="card">
+            <h2>Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🏦</div>
+                    <h3>Linked Banks</h3>
+                    <p>Revolut, BBVA and other European banks connect through Enable Banking. Transactions are pulled in and matched on the bank's own reference, so a re-sync corrects a row instead of duplicating it</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎙️</div>
+                    <h3>Say It</h3>
+                    <p>"Spent twelve forty on groceries at Mercadona" becomes an entry you review before saving. Transcription and parsing both happen on your device</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📲</div>
+                    <h3>Widget, Control Center &amp; Siri</h3>
+                    <p>Month total and top categories on the Home Screen, with configurable one-tap amounts for cash — plus a Control Center button and Siri phrases</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏷️</div>
+                    <h3>Categories That Learn</h3>
+                    <p>Recategorise a merchant once and Mybang remembers it the next time that name comes around</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💶</div>
+                    <h3>Amounts That Add Up</h3>
+                    <p>Money is kept in whole minor units at each currency's own precision, so totals match what your bank shows</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📤</div>
+                    <h3>CSV Export</h3>
+                    <p>Take the whole ledger with you as a CSV file whenever you want it</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <h3>Kept On Your iPhone</h3>
+                    <p>The ledger is stored in Mybang's own container on your device, and travels only in your own device backup</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="privacy-note">
+            Your ledger is stored on your device. Linking a bank brings two more parties into the picture — your bank, and Enable Banking as the licensed provider that reaches it under PSD2 — and you can end that connection from Settings at any time.
+        </div>
+
+        <p class="requires">Requires iPhone with iOS 26 or later.</p>
+    </div>
+
+    <div class="links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:kozlovskyaid@icloud.com">kozlovskyaid@icloud.com</a>
+    </div>
+</body>
+</html>
