@@ -24,7 +24,9 @@
         .tagline { font-size: 1.2em; opacity: 0.92; margin-bottom: 10px; max-width: 640px; margin-left: auto; margin-right: auto; }
         .container { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
         .shots {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            /* Two across: four tall phone shots pair into a 2x2 block instead of
+               leaving the fourth orphaned beside an empty column. */
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px; padding: 10px 0 30px;
         }
         .shots img {
