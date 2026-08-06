@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Enable Banking enquiry — MyBang review</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --ink: #0b0f14; --paper: #f6f7f9; --muted: #6b7280;
+                --line: rgba(10,15,26,0.12); --accent: #1d63e8; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65; color: var(--ink); background: var(--paper); padding: 40px 20px 80px;
+        }
+        .wrap { max-width: 760px; margin: 0 auto; }
+        .kicker { color: var(--accent); font-weight: 600; font-size: 0.85em;
+            letter-spacing: 0.08em; text-transform: uppercase; }
+        h1 { font-size: 2em; margin: 6px 0 10px; }
+        .lede { color: var(--muted); }
+        .note { margin: 22px 0 32px; padding: 14px 18px; border-radius: 12px; background: #fff;
+            border: 1px solid var(--line); color: var(--muted); font-size: 0.9em; }
+        .letter { background: #fff; border: 1px solid var(--line); border-radius: 18px;
+            padding: 34px 38px; margin-bottom: 24px; }
+        .field { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line);
+            font-size: 0.95em; }
+        .field b { min-width: 92px; color: var(--muted); font-weight: 600; }
+        .body { margin-top: 26px; }
+        .body p { margin-bottom: 16px; }
+        .body h3 { font-size: 1em; margin: 24px 0 10px; }
+        .body ul, .body ol { margin: 0 0 16px 22px; }
+        .body li { margin-bottom: 8px; }
+        .sig { margin-top: 26px; color: var(--muted); font-size: 0.95em; }
+        .why { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 30px; }
+        .why h2 { font-size: 1.05em; margin-bottom: 12px; }
+        .why li { margin-bottom: 10px; color: var(--muted); font-size: 0.95em; }
+        .why ul { margin-left: 20px; }
+        footer { margin-top: 40px; color: var(--muted); font-size: 0.85em; }
+        a { color: var(--accent); }
+        em { color: var(--ink); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="kicker">For review · 6 August 2026</div>
+    <h1>Enquiry to Enable Banking</h1>
+    <p class="lede">Written to unblock the one thing standing between the app and other people using it:
+        whether a sole trader can contract with them, and what full production costs.</p>
+
+    <div class="note">
+        Not sent. Nothing goes out until you say so — reply with “send it” or “make it a draft”.
+        Working page: unlisted and not indexed, but on a public host.
+    </div>
+
+    <div class="letter">
+        <div class="field"><b>To</b><span>info@enablebanking.com</span></div>
+        <div class="field"><b>Subject</b><span>Full production pricing — personal finance app, Spain, sole trader</span></div>
+
+        <div class="body">
+            <p>Hello,</p>
+
+            <p>I am building MyBang, a personal finance tracker for iPhone. It reads a user's own bank
+            transactions and shows them as a spending ledger — account information only, no payment
+            initiation. I have been developing against restricted production with my own linked accounts
+            and would now like to move to full production so other people can use it.</p>
+
+            <p>Some context on scale and setup, and then three questions.</p>
+
+            <h3>About me and the product</h3>
+            <ul>
+                <li>I am a sole trader (<em>autónomo</em>) registered in Spain, not a limited company.</li>
+                <li>The app is iOS-only, published under my own developer account.</li>
+                <li>Primary market is Spain first, then the rest of the EEA. The banks that matter most
+                    at the start are BBVA and Revolut.</li>
+                <li>Use case is strictly AIS: read accounts, balances and transactions, display and
+                    categorise them. No payments, no lending, no scoring.</li>
+                <li>Expected volume: roughly 50 connected accounts in the first months, growing towards
+                    500 within a year if it goes well.</li>
+            </ul>
+
+            <h3>My questions</h3>
+            <ol>
+                <li><strong>Contracting entity.</strong> Can you contract with a sole trader (autónomo)
+                    in Spain, or does KYB require a limited company (S.L.)? If a company is required, I
+                    would rather know now than after the integration work.</li>
+                <li><strong>Pricing.</strong> What would full production cost at roughly 50 connected
+                    accounts per month, and at 500? I understand pricing is volume based with a monthly
+                    minimum — the minimum itself is the number I most need. Please also say whether there
+                    is any setup or onboarding fee.</li>
+                <li><strong>Licensing.</strong> Please confirm my understanding: operating under Enable
+                    Banking's licence, I do <strong>not</strong> need my own AISP authorisation and do
+                    <strong>not</strong> need my own eIDAS QWAC certificate. If there is anything I would
+                    still have to register or declare myself — with Banco de España or otherwise — I would
+                    like to know that before committing.</li>
+            </ol>
+
+            <p>Two smaller things, if easy to answer:</p>
+            <ul>
+                <li>What is the typical time from signing to production access, assuming KYB goes smoothly?</li>
+                <li>Are there rate limits I should design around beyond the ASPSP-imposed ones (I am aware
+                    many banks allow only a few background fetches per day when the user is not actively
+                    in the app)?</li>
+            </ul>
+
+            <p>Happy to send anything you need for KYB.</p>
+
+            <p class="sig">Thank you,<br>
+                Andrei Kozlovskii<br>
+                kozlovskyaid@icloud.com<br>
+                Spain</p>
+        </div>
+    </div>
+
+    <div class="why">
+        <h2>Why these three questions and not others</h2>
+        <ul>
+            <li><strong>Sole trader or S.L.</strong> is the one answer that can invalidate the whole plan,
+                and it costs nothing to ask first. Their public materials do not say.</li>
+            <li><strong>The monthly minimum</strong> matters far more than the per-account rate at this
+                size: at 50 accounts almost any per-unit price is dwarfed by the floor.</li>
+            <li><strong>The licensing confirmation in writing</strong> is worth having on file. Their FAQ
+                says customers may use their licence, but a sentence in an email from them, naming your
+                situation, is what you want if a question ever arises.</li>
+        </ul>
+        <h2 style="margin-top:20px">Deliberately not asked</h2>
+        <ul>
+            <li>Coverage of BBVA and Revolut — already documented, no need to spend a question on it.</li>
+            <li>Technical details of the API — already integrated against restricted production, and the
+                same endpoints serve full production.</li>
+        </ul>
+    </div>
+
+    <footer><a href="../">All review rounds</a></footer>
+</div>
+</body>
+</html>
