@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enable Banking enquiry, second draft — MyBang review</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+        --ink: #0b0f14; --paper: #f6f7f9; --muted: #6b7280;
+        --line: rgba(10,15,26,0.12); --accent: #1d63e8; --warn: #9a6700;
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.65; color: var(--ink); background: var(--paper);
+        padding: 40px 20px 80px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .kicker { color: var(--accent); font-weight: 600; font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { font-size: 2em; margin: 6px 0 10px; }
+    .lede { color: var(--muted); }
+    .note { margin: 22px 0 32px; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); color: var(--muted); font-size: 0.9em; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 30px; margin-bottom: 24px; }
+    .card h2 { font-size: 1.05em; margin-bottom: 12px; }
+    .card h3 { font-size: 0.95em; margin: 20px 0 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.95em; }
+    .card ul, .card ol { margin: 0 0 14px 22px; }
+    .card li { margin-bottom: 9px; }
+    .card .ink, .card b { color: var(--ink); }
+    .letter { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 34px 38px; margin-bottom: 24px; }
+    .field { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.95em; }
+    .field b { min-width: 92px; color: var(--muted); font-weight: 600; }
+    .body { margin-top: 26px; }
+    .body p { margin-bottom: 16px; }
+    .body h3 { font-size: 1em; margin: 24px 0 10px; }
+    .body ul, .body ol { margin: 0 0 16px 22px; }
+    .body li { margin-bottom: 10px; }
+    .sig { margin-top: 26px; color: var(--muted); font-size: 0.95em; }
+    .verdict { border-left: 3px solid var(--accent); padding-left: 14px; margin: 14px 0; }
+    .flag { color: var(--warn); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin-bottom: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.85em; }
+    a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="kicker">For review · round two · 6 August 2026</div>
+    <h1>Enquiry to Enable Banking</h1>
+    <p class="lede">Rewritten after checking what is already published, and after testing whether
+        this is the right company to be writing to at all.</p>
+
+    <div class="note">
+        <b>Not sent.</b> Nothing goes out until you say so. This page supersedes the first draft;
+        that one is still <a href="../2026-08-06-enable-banking-letter/">up for comparison</a>.
+    </div>
+
+    <div class="card">
+        <h2>What the research changed</h2>
+        <p>Three things, in order of how much they matter.</p>
+
+        <div class="verdict">
+            <p><span class="ink"><b>1. The provider is right, and the alternative that would have
+            changed the answer is gone.</b></span> GoCardless Bank Account Data — the free option
+            this market was built on — has closed to new signups: <em>“New signups for Bank Account
+            Data are currently disabled.”</em> Everything else that covers Spain (Tink, TrueLayer,
+            Salt Edge, Yapily, Plaid, Powens, Afterbanks) is sales-gated business-to-business, and
+            TrueLayer’s route additionally requires becoming a registered <em>agent</em>, with
+            professional-indemnity and cyber insurance — disproportionate here. Enable Banking is
+            the last self-serve-friendly, EEA-licensed option with BBVA and Revolut confirmed in
+            Spain.</p>
+        </div>
+
+        <div class="verdict">
+            <p><span class="ink"><b>2. Their licence checks out against regulators, not just their
+            own marketing.</b></span> Enable Banking Oy (Espoo, business ID 2988499-7) is registered
+            with the Finnish supervisor as an account information service provider, and appears in
+            the Estonian and Latvian registers of EEA providers operating cross-border, and in the
+            UK open-banking directory. <span class="flag">Not verified:</span> the Spanish leg of
+            that passport specifically — Banco de España’s register could not be searched
+            programmatically. That is now a question in the letter.</p>
+        </div>
+
+        <div class="verdict">
+            <p><span class="ink"><b>3. The architecture will not survive going public as it
+            stands.</b></span> The app signs its own request token with a private key held in the
+            Keychain, and there is no server in the middle. That works because the only user is
+            you, on restricted production. Their documentation is explicit that the token identifies
+            <em>the application, not the end user</em> and must not be shared with end users — so
+            shipping that key inside an App Store binary would hand every user, and every
+            reverse-engineer, a credential covering everyone’s sessions. This is not a
+            provider-specific problem; it is true of every serious provider. Going public needs
+            either a minimal token-signing service (the transactions can still flow straight to the
+            device) or the bring-your-own-credentials model the app already supports, which is fine
+            for power users and unusable for the App Store.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Which questions survived</h2>
+        <table>
+            <tr><th>First draft asked</th><th>Now</th></tr>
+            <tr><td>Sole trader or S.L.?</td><td><b>Kept.</b> Their materials say nothing about
+                eligible entity types. Spain’s own register is open to natural persons, so the
+                concept is not exotic here — but that says nothing about their contracting policy.</td></tr>
+            <tr><td>Pricing at 50 and 500 accounts</td><td><b>Kept and sharpened.</b> Confirmed
+                unpublished: their pricing page is a 404 and the FAQ says only that a monthly
+                minimum exists. The figure is the point of the letter.</td></tr>
+            <tr><td>No own licence, no eIDAS certificate</td><td><b>Narrowed.</b> The documentation
+                already says customers operate under their licence and that own certificates are
+                only for customers who are already licensed. What is left is the agent question and
+                the Spanish passport.</td></tr>
+            <tr><td>Time from signing to production</td><td><b>Kept.</b> Nowhere published.</td></tr>
+            <tr><td>Rate limits</td><td><b>Dropped to one line.</b> Answered in their FAQ: the
+                limits are the banks’, typically four background fetches a day without the user
+                present, and six hours to wait after a 429. The app already handles this.</td></tr>
+        </table>
+        <p>Five questions were added: who is data controller and whether a processing agreement is
+            standard; exit terms; whether restricted production has a time limit or an account cap;
+            what they recommend for an app with no backend; and whether consents survive the move
+            from restricted to full production.</p>
+    </div>
+
+    <div class="letter">
+        <div class="field"><b>To</b><span>info@enablebanking.com</span></div>
+        <div class="field"><b>Subject</b><span>Full production — pricing, contracting entity and licensing (AIS, Spain, sole trader)</span></div>
+
+        <div class="body">
+            <p>Hello,</p>
+
+            <p>I am building MyBang, a personal finance tracker for iPhone. It reads a user’s own
+                bank transactions and shows them as a spending ledger — account information only, no
+                payment initiation. I have been developing against restricted production with my own
+                linked accounts and would like to move to full production so that other people can
+                use it.</p>
+
+            <p>Some context, then the questions. I have read the FAQ and the market documentation
+                first, so I am only asking what is not published there.</p>
+
+            <h3>About me and the product</h3>
+            <ul>
+                <li>I am a sole trader (<em>autónomo</em>) registered in Spain, not a limited company.</li>
+                <li>The app is iOS-only, published under my own developer account.</li>
+                <li>Spain first, then the rest of the EEA. The banks that matter most at the start
+                    are BBVA and Revolut.</li>
+                <li>Strictly AIS: read accounts, balances and transactions, display and categorise
+                    them. No payments, no lending, no scoring.</li>
+                <li>Expected volume: roughly 50 connected accounts in the first months, growing
+                    towards 500 within a year if it goes well.</li>
+            </ul>
+
+            <h3>1. Contracting entity</h3>
+            <p>Can you contract with a sole trader (<em>autónomo</em>) in Spain, or does KYB require
+                a limited company (S.L.)? If a company is required I would rather know now than
+                after the integration work.</p>
+
+            <h3>2. Pricing</h3>
+            <p>The FAQ says pricing is volume-based with a monthly minimum, but not what the minimum
+                is. Specifically:</p>
+            <ul>
+                <li>What is the minimum monthly invoice, in euros, and how many accounts and
+                    sessions does it include?</li>
+                <li>What is the price beyond that at roughly 50 connected accounts a month, and at
+                    500?</li>
+                <li>Is there a setup or onboarding fee?</li>
+                <li>How can prices change during the term, and with how much notice?</li>
+            </ul>
+
+            <h3>3. Licensing and registration</h3>
+            <p>I understand from your documentation that customers operate under Enable Banking’s
+                licence and that own eIDAS certificates are only relevant for customers who are
+                already licensed TPPs. I would like three specifics confirmed in writing:</p>
+            <ul>
+                <li>That in your model I am <em>not</em> an agent of Enable Banking, and need no
+                    entry in any register — neither with the Finnish supervisor nor with Banco de
+                    España.</li>
+                <li>That your account information service registration is passported to Spain, and
+                    if convenient, how it appears in Banco de España’s register of EEA entities.</li>
+                <li>Who is the account information service provider of record for the end user’s
+                    consent — you, or me.</li>
+            </ul>
+
+            <h3>4. Data protection</h3>
+            <p>For the account data of end users, is Enable Banking a controller or a processor, and
+                is a data processing agreement part of the standard contract? I ask because full
+                production requires my own terms and privacy policy, which suggests I carry
+                controller duties for what the app stores on the device.</p>
+
+            <h3>5. Architecture for an app without a backend</h3>
+            <p>The application token identifies the application rather than the end user and cannot
+                be shared with end users, so the signing key clearly cannot ship inside an App Store
+                binary. For a mobile app with no backend of its own, what pattern do you recommend —
+                a minimal token-signing service, or something you support client-side?</p>
+
+            <h3>6. Practical matters</h3>
+            <ul>
+                <li>How long, typically, from signing to production access, assuming KYB goes
+                    smoothly?</li>
+                <li>Does restricted production have a time limit or a cap on linked accounts? The
+                    documentation says the number “may be limited” without giving a figure.</li>
+                <li>Do existing sessions and consents survive the move from restricted to full
+                    production on the same application, or does every bank need re-linking?</li>
+                <li>What are the exit terms — notice period, minimum term, and what happens to
+                    active consents and to my data if the contract ends?</li>
+                <li>Anything on rate limits beyond what the FAQ covers? I have designed around the
+                    banks’ own limits — roughly four background fetches a day without the user
+                    present, and six hours after a 429.</li>
+            </ul>
+
+            <p>Happy to send whatever you need for KYB.</p>
+
+            <div class="sig">
+                Thank you,<br>
+                Andrei Kozlovskii<br>
+                kozlovskyaid@icloud.com<br>
+                Spain
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>If the answer on price is bad</h2>
+        <p>The fallback is not another aggregator — there isn’t one worth moving to. It is to stay
+            on restricted production, free and contract-less, until the app has enough users to
+            justify the floor, and meanwhile get a comparison quote from Afterbanks/Arcopay
+            (Minsait, Spanish, Banco de España supervised) purely as leverage. Switching provider
+            later would cost roughly a week: about 700–900 lines of the 1,644 in the banking folder
+            are provider-specific, and the consent choreography, the import and de-duplication rules
+            and the connection screens survive. The real cost of switching is not code — it is every
+            user re-consenting to every bank.</p>
+    </div>
+
+    <footer>
+        <a href="../">All review rounds</a> · unlisted, not indexed
+    </footer>
+</div>
+</body>
+</html>
