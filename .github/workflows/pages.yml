@@ -1,0 +1,38 @@
+# Publishes the site as it is.
+#
+# The legacy Pages builder ran the repo through Jekyll and, once the site grew a
+# few folders, started failing with nothing but "Page build failed" — no log, no
+# line number, and a retry would sometimes succeed. This uploads the directory
+# verbatim and shows a real log when something goes wrong.
+name: Deploy to Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a queued run supersedes a waiting one rather than
+# racing it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
