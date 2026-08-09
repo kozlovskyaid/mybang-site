@@ -3,113 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyBang — bank transactions arrive on their own</title>
-    <meta name="description" content="MyBang is a personal finance tracker for iPhone. European bank transactions arrive on their own; cash goes in by voice or one tap on a widget. Your ledger is stored on your device.">
+    <title>MyBang — say it, and it's filed</title>
+    <meta name="description" content="MyBang is a personal finance app for iPhone. Speak an expense and it becomes a filed entry. Receipts and invoices stay with the money they paid for. Budgets, split bills, watched wallets — all on your device.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f2f3f7;
+            --card: #ffffff;
+            --ink: #1c1c1e;
+            --muted: #6e6e73;
+            --accent: #3874f6;
+            --accent-ink: #2b62d9;
+            --hero-top: #4a90e8;
+            --hero-bottom: #1f66d8;
+            --line: rgba(0,0,0,0.08);
+            --shot-edge: rgba(0,0,0,0.12);
+            --badge-bg: #fff3e0;
+            --badge-ink: #a05a00;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d0d10;
+                --card: #1a1a1f;
+                --ink: #f2f2f7;
+                --muted: #9a9aa2;
+                --accent: #5b8ff7;
+                --accent-ink: #7ca5f8;
+                --hero-top: #244f9e;
+                --hero-bottom: #122d61;
+                --line: rgba(255,255,255,0.1);
+                --shot-edge: rgba(255,255,255,0.16);
+                --badge-bg: #33270f;
+                --badge-ink: #e0a95c;
+            }
+        }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(180deg, #fa5a6b 0%, #d9388c 55%, #7a33b8 100%);
-            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6; color: var(--ink); background: var(--bg);
         }
-        .hero { text-align: center; padding: 60px 20px 40px; color: white; }
+        a { color: var(--accent-ink); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .hero {
+            text-align: center; padding: 64px 24px 56px; color: #fff;
+            background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bottom) 100%);
+        }
         .app-icon {
-            width: 120px; height: 120px; border-radius: 27px;
-            margin: 0 auto 30px; display: block;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            width: 112px; height: 112px; border-radius: 26px;
+            margin: 0 auto 24px; display: block;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.35);
         }
-        h1 { font-size: 2.5em; margin-bottom: 15px; font-weight: 700; }
-        .tagline { font-size: 1.2em; opacity: 0.92; margin-bottom: 10px; max-width: 640px; margin-left: auto; margin-right: auto; }
-        .container { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
-        .shots {
-            /* Two across: four tall phone shots pair into a 2x2 block instead of
-               leaving the fourth orphaned beside an empty column. */
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px; padding: 10px 0 30px;
+        h1 { font-size: 2.6em; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+        .tagline { font-size: 1.25em; opacity: 0.95; max-width: 34em; margin: 0 auto; }
+        .tagline b { font-weight: 650; }
+        .hero .sub { font-size: 0.95em; opacity: 0.75; margin-top: 14px; }
+
+        .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+        .feature-row {
+            display: flex; align-items: center; gap: 40px;
+            padding: 56px 0; border-bottom: 1px solid var(--line);
         }
-        .shots img {
-            width: 100%; height: auto; border-radius: 18px; display: block;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        .feature-row:last-of-type { border-bottom: none; }
+        .feature-row.flip { flex-direction: row-reverse; }
+        .feature-copy { flex: 1 1 24em; }
+        .feature-copy h2 { font-size: 1.7em; letter-spacing: -0.01em; margin-bottom: 12px; }
+        .feature-copy p { color: var(--muted); margin-bottom: 12px; }
+        .feature-copy p b { color: var(--ink); font-weight: 600; }
+        .shot { flex: 0 1 320px; min-width: 240px; }
+        .shot img {
+            width: 100%; height: auto; display: block;
+            border-radius: 32px; border: 1px solid var(--shot-edge);
+            box-shadow: 0 14px 40px rgba(0,0,0,0.18);
         }
-        .card {
-            background: white; border-radius: 16px; padding: 40px;
-            margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        @media (max-width: 720px) {
+            .feature-row, .feature-row.flip { flex-direction: column; padding: 40px 0; }
+            .shot { flex-basis: auto; width: min(320px, 82vw); }
+            h1 { font-size: 2.1em; }
         }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
-        .feature { text-align: center; }
-        .feature-icon { font-size: 40px; margin-bottom: 15px; }
-        .feature h3 { font-size: 1.1em; margin-bottom: 8px; color: #1d1d1f; }
-        .feature p { font-size: 0.95em; color: #86868b; }
-        .privacy-note { text-align: center; color: #b3245f; background: #fdeef4;
-            border-radius: 12px; padding: 18px 24px; font-weight: 500; }
-        .requires { text-align: center; color: rgba(255,255,255,0.85); font-size: 0.9em; padding: 20px 20px 0; }
-        .links { text-align: center; padding: 20px; }
-        .links a { color: rgba(255,255,255,0.9); text-decoration: none; margin: 0 15px; font-size: 0.95em; }
-        .links a:hover { color: white; text-decoration: underline; }
-        h2 { text-align: center; margin-bottom: 30px; color: #1d1d1f; }
+
+        .grid-section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+        .grid-section > h2 { text-align: center; font-size: 1.7em; margin-bottom: 30px; }
+        .features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+        .feature {
+            background: var(--card); border-radius: 18px; padding: 24px;
+            border: 1px solid var(--line);
+        }
+        .feature .glyph { font-size: 30px; margin-bottom: 10px; }
+        .feature h3 { font-size: 1.05em; margin-bottom: 6px; }
+        .feature p { font-size: 0.92em; color: var(--muted); }
+
+        .banksync {
+            margin: 56px 0; background: var(--card); border: 1px solid var(--line);
+            border-radius: 20px; padding: 32px;
+        }
+        .banksync .badge {
+            display: inline-block; background: var(--badge-bg); color: var(--badge-ink);
+            font-size: 0.8em; font-weight: 650; letter-spacing: 0.02em;
+            padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .banksync h2 { font-size: 1.4em; margin-bottom: 10px; }
+        .banksync p { color: var(--muted); margin-bottom: 10px; }
+        .banksync p:last-child { margin-bottom: 0; }
+
+        .privacy-note {
+            margin: 0 0 48px; text-align: center;
+            background: var(--card); border: 1px solid var(--line);
+            border-radius: 16px; padding: 22px 26px; color: var(--muted);
+        }
+        .privacy-note b { color: var(--ink); }
+        .requires { text-align: center; color: var(--muted); font-size: 0.9em; padding-bottom: 28px; }
+        .links { text-align: center; padding: 24px 20px 48px; border-top: 1px solid var(--line); }
+        .links a { margin: 0 14px; font-size: 0.95em; }
     </style>
 </head>
 <body>
     <div class="hero">
-        <img class="app-icon" src="icon.png" alt="MyBang app icon">
+        <img class="app-icon" src="icon.png" alt="MyBang app icon — a white till roll on blue">
         <h1>MyBang</h1>
-        <p class="tagline">Bank transactions arrive on their own. Cash goes in by voice, or one tap on a widget.</p>
-        <!-- App Store badge goes here after release -->
+        <p class="tagline"><b>Say "twelve fifty on groceries at Mercadona"</b> — and it's an entry, categorised, waiting for your OK. A finance app for people who'd rather talk than type.</p>
+        <p class="sub">For iPhone · iOS 26 · your ledger never leaves your device</p>
     </div>
 
     <div class="container">
-        <div class="shots">
-            <img src="shots/01-overview.jpg" alt="Overview: this month's spending with a category donut chart and one-tap entry buttons">
-            <img src="shots/02-history.jpg" alt="History: transactions grouped by day, with bank-sourced and pending rows marked">
-            <img src="shots/03-quickadd.jpg" alt="Quick entry sheet: keypad, category chips and a note field">
-            <img src="shots/04-settings.jpg" alt="Settings: linked banks, theme and main currency, CSV export and About">
+
+        <div class="feature-row">
+            <div class="feature-copy">
+                <h2>Speak, glance, save</h2>
+                <p>The microphone is one tap away on every screen. Say what happened — in English, Spanish or Russian, numbers as words included — and MyBang works out the <b>amount, the merchant and the category</b> on the device. Nothing is saved until you've seen it.</p>
+                <p>The same sheet handles <b>spending, transfers and debts</b>, takes a typed entry when a bar is too loud, and scans a receipt — one purchase, or every line of it.</p>
+            </div>
+            <div class="shot"><picture>
+                <source media="(prefers-color-scheme: dark)" srcset="shots/voice-dark.jpg">
+                <img src="shots/voice-light.jpg" width="840" height="1826" alt="The entry sheet listening, with spending, transfer and debt modes and category chips">
+            </picture></div>
         </div>
 
-        <div class="card">
-            <h2>Features</h2>
+        <div class="feature-row flip">
+            <div class="feature-copy">
+                <h2>One screen that answers "how am I doing?"</h2>
+                <p>Spent and left, side by side — with the month's ceiling under them saying exactly what it counts: <b>"€415.55 of €550.00 a month · Housing and Utilities are not counted."</b></p>
+                <p>Below it, where the money went, drawn so the categories can be compared at a glance and opened by finger.</p>
+            </div>
+            <div class="shot"><picture>
+                <source media="(prefers-color-scheme: dark)" srcset="shots/overview-dark.jpg">
+                <img src="shots/overview-light.jpg" width="840" height="1826" alt="Overview: spent and left side by side, the monthly ceiling with exclusions, and a category donut">
+            </picture></div>
+        </div>
+
+        <div class="feature-row">
+            <div class="feature-copy">
+                <h2>Papers stay with the money</h2>
+                <p>An invoice or a photographed receipt attaches to its transaction, carries tags — <b>Hacienda, Work, whatever your life files under</b> — and a whole period goes out as one archive: files named after their purchases, with a manifest CSV an accountant can actually read.</p>
+                <p>A tag can carry a schedule. The app reminds you when a quarter's batch is due — and <b>never sends anything by itself</b>.</p>
+            </div>
+            <div class="shot"><picture>
+                <source media="(prefers-color-scheme: dark)" srcset="shots/papers-dark.jpg">
+                <img src="shots/papers-light.jpg" width="840" height="1826" alt="The Documents screen: papers waiting to be filed and papers filed under tags">
+            </picture></div>
+        </div>
+
+        <div class="feature-row flip">
+            <div class="feature-copy">
+                <h2>Budgets that watch the pace</h2>
+                <p>A ceiling on the whole month — minus the categories you tell it to ignore — plus per-category budgets under it. Each one knows whether you're <b>ahead of pace, and what this pace would cost by the 31st</b>.</p>
+                <p>The same cards live on the Home Screen as widgets, drawn by the same code, so they can never disagree with the app.</p>
+            </div>
+            <div class="shot"><picture>
+                <source media="(prefers-color-scheme: dark)" srcset="shots/budgets-dark.jpg">
+                <img src="shots/budgets-light.jpg" width="840" height="1826" alt="Budgets: the whole-month ceiling and per-category budgets with pace rings">
+            </picture></div>
+        </div>
+
+        <div class="feature-row">
+            <div class="feature-copy">
+                <h2>Every account, one pile of cards</h2>
+                <p>Cash, bank accounts, and <b>crypto wallets watched read-only</b> — the app holds nothing but the address, and says what the wallet is worth with the converted figure honestly marked as an estimate.</p>
+                <p>History keeps the whole story searchable — merchant, amount, even a line off a receipt — and a paper that hasn't found its purchase yet waits above the tab bar until it has.</p>
+            </div>
+            <div class="shot"><picture>
+                <source media="(prefers-color-scheme: dark)" srcset="shots/accounts-dark.jpg">
+                <img src="shots/accounts-light.jpg" width="840" height="1826" alt="Accounts: cash, bank accounts and their monthly flows as stacked cards">
+            </picture></div>
+        </div>
+
+        <div class="feature-row flip">
+            <div class="feature-copy">
+                <h2>Dinner for five, one payer</h2>
+                <p>Split any transaction — a receipt by its lines, a plain bill into shares — and the shares become <b>debts in people's names, netted per person</b>. The odd cent goes to whoever paid, and the app says so out loud.</p>
+                <p>Settling records the money coming back. Writing off records nothing — the money left the day you paid, and that day already has its row.</p>
+            </div>
+            <div class="shot"><picture>
+                <source media="(prefers-color-scheme: dark)" srcset="shots/history-dark.jpg">
+                <img src="shots/history-light.jpg" width="840" height="1826" alt="History: transactions grouped by day, with pending rows marked and a paper waiting to be filed">
+            </picture></div>
+        </div>
+
+        <div class="grid-section">
+            <h2>And the rest of it</h2>
             <div class="features">
                 <div class="feature">
-                    <div class="feature-icon">🏦</div>
-                    <h3>Linked Banks</h3>
-                    <p>Revolut, BBVA and other European banks connect through Enable Banking. Transactions are pulled in and matched on the bank's own reference, so a re-sync corrects a row instead of duplicating it</p>
+                    <div class="glyph">🗂️</div>
+                    <h3>Categories that are yours</h3>
+                    <p>Rename them, recolour them, put subcategories under them. Recategorise a merchant once and MyBang remembers it the next time that name comes around.</p>
                 </div>
                 <div class="feature">
-                    <div class="feature-icon">🎙️</div>
-                    <h3>Say It</h3>
-                    <p>"Spent twelve forty on groceries at Mercadona" becomes an entry you review before saving. Transcription and parsing both happen on your device</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">📲</div>
+                    <div class="glyph">📲</div>
                     <h3>Widget, Control Center &amp; Siri</h3>
-                    <p>Month total and top categories on the Home Screen, with configurable one-tap amounts for cash — plus a Control Center button and Siri phrases</p>
+                    <p>Month total and top categories on the Home Screen, budget cards beside them, one-tap amounts for cash, a Control Center button and Siri phrases.</p>
                 </div>
                 <div class="feature">
-                    <div class="feature-icon">🏷️</div>
-                    <h3>Categories That Learn</h3>
-                    <p>Recategorise a merchant once and MyBang remembers it the next time that name comes around</p>
+                    <div class="glyph">💶</div>
+                    <h3>Amounts that add up</h3>
+                    <p>Money is kept in whole minor units at each currency's own precision. Where currencies differ, both are shown — no rate is ever invented.</p>
                 </div>
                 <div class="feature">
-                    <div class="feature-icon">💶</div>
-                    <h3>Amounts That Add Up</h3>
-                    <p>Money is kept in whole minor units at each currency's own precision, so totals match what your bank shows</p>
+                    <div class="glyph">📤</div>
+                    <h3>Your data, portable</h3>
+                    <p>Export the whole ledger as CSV whenever you want it, and bring history in from a file — including a Zen Money export.</p>
                 </div>
                 <div class="feature">
-                    <div class="feature-icon">📤</div>
-                    <h3>CSV Export</h3>
-                    <p>Take the whole ledger with you as a CSV file whenever you want it</p>
+                    <div class="glyph">🧾</div>
+                    <h3>Receipts, read properly</h3>
+                    <p>Scan a till roll or open a PDF invoice. The lines are shown for you to untick the wrong one — the total is never invented.</p>
                 </div>
                 <div class="feature">
-                    <div class="feature-icon">📱</div>
-                    <h3>Kept On Your iPhone</h3>
-                    <p>The ledger is stored in MyBang's own container on your device, and travels only in your own device backup</p>
+                    <div class="glyph">📱</div>
+                    <h3>Kept on your iPhone</h3>
+                    <p>The ledger and every document live in MyBang's own container on your device, and travel only in your own device backup.</p>
                 </div>
             </div>
         </div>
 
+        <div class="banksync">
+            <span class="badge">Written, not yet shipped</span>
+            <h2>Bank sync is on its way</h2>
+            <p>A sync engine for European banks — Revolut, BBVA and others through Enable Banking under PSD2 — is written and working in development: you sign in on your bank's own page, transactions are matched on the bank's own reference so a refresh corrects rather than duplicates, and a consent can be ended from Settings at any time.</p>
+            <p><b>It is not part of the app you can install today.</b> This page will say so, plainly, when that changes — nothing above depends on it.</p>
+        </div>
+
         <div class="privacy-note">
-            Your ledger is stored on your device. Linking a bank brings two more parties into the picture — your bank, and Enable Banking as the licensed provider that reaches it under PSD2 — and you can end that connection from Settings at any time.
+            <b>Your ledger is stored on your device.</b> No account, no analytics, no server of ours. Watching a crypto wallet sends only that wallet's address to public blockchain services; everything else stays where you put it.
         </div>
 
         <p class="requires">Requires iPhone with iOS 26 or later.</p>
