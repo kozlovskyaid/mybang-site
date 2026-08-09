@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Icon options — 9 August 2026 — MyBang design review</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* Icons are judged on a dark home screen, so this page leads dark. */
+        :root {
+            --ink: #e9edf3;
+            --paper: #0b0f14;
+            --muted: #99a1ad;
+            --line: rgba(255, 255, 255, 0.13);
+            --card: #12161d;
+            --accent: #5c9bff;
+            --chip: rgba(92, 155, 255, 0.14);
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                --ink: #0b0f14;
+                --paper: #f6f7f9;
+                --muted: #6b7280;
+                --line: rgba(10, 15, 26, 0.12);
+                --card: #ffffff;
+                --accent: #1d63e8;
+                --chip: #eef3fe;
+            }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6; color: var(--ink); background: var(--paper);
+            padding: 40px 20px 80px;
+        }
+        .wrap { max-width: 1060px; margin: 0 auto; }
+        header { margin-bottom: 8px; }
+        .kicker { color: var(--accent); font-weight: 600; font-size: 0.85em;
+            letter-spacing: 0.08em; text-transform: uppercase; }
+        h1 { font-size: 2em; margin: 6px 0 10px; }
+        h2 { font-size: 1.2em; }
+        .lede { color: var(--muted); max-width: 64ch; }
+        .note { margin: 24px 0 40px; padding: 14px 18px; border-radius: 12px;
+            background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 0.9em; }
+
+        .concept { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+            padding: 24px; margin-bottom: 20px; }
+        .concept h2 { margin-bottom: 4px; }
+        .concept p { color: var(--muted); font-size: 0.95em; max-width: 70ch; margin-top: 6px; }
+        .verdict { display: inline-block; margin-top: 10px; font-size: 0.8em; font-weight: 600;
+            padding: 3px 10px; border-radius: 999px; background: var(--chip); color: var(--accent); }
+        .verdict.weak { background: rgba(128,128,128,0.14); color: var(--muted); }
+
+        svg.icon { display: block; border-radius: 22.5%; }
+        .hero { margin-top: 20px; overflow-x: auto; border-radius: 16px; background: #000; padding: 20px; }
+        .hero .inner { width: 1024px; }
+        .hero span { display: block; margin-top: 8px; font-size: 0.72em; color: #8b95a3; }
+        .sizes { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+        .swatch { text-align: center; }
+        .swatch img { display: block; border-radius: 22.5%; }
+        .swatch span { display: block; margin-top: 6px; font-size: 0.7em; color: #8b95a3; max-width: 96px; }
+        .on-dark { background: #000; padding: 16px; border-radius: 16px; margin-top: 16px; }
+        .on-light { background: #fff; padding: 16px; border-radius: 16px; margin-top: 16px;
+            border: 1px solid rgba(10,15,26,0.12); }
+        .on-light .swatch span { color: #6b7280; }
+        .pairlabel { font-size: 0.78em; font-weight: 600; color: var(--muted); margin-top: 18px;
+            letter-spacing: 0.05em; text-transform: uppercase; }
+
+        .tile { border-radius: 22.5%; background: #171b23; display: grid; place-items: center; }
+        .tile svg { display: block; }
+        .tinted svg.icon { filter: grayscale(1) sepia(1) saturate(2.4) hue-rotate(192deg) brightness(0.9); }
+
+        .duel { display: flex; gap: 28px; flex-wrap: wrap; }
+        .duel .col { text-align: center; }
+        .duel .col .head { font-size: 0.78em; font-weight: 600; color: #8b95a3; margin-bottom: 10px; }
+        .duel .row { display: flex; align-items: flex-end; gap: 18px; }
+
+        .mock { background: radial-gradient(120% 90% at 50% 0%, #1a2338 0%, #05070c 70%);
+            border-radius: 24px; padding: 28px 22px 22px; max-width: 420px; }
+        .mock .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 14px; justify-items: center; }
+        .mock .app { text-align: center; }
+        .mock .app span { display: block; margin-top: 5px; font-size: 10.5px; color: #d4dae4; }
+        .mock img { display: block; border-radius: 22.5%; }
+
+        footer { margin-top: 50px; color: var(--muted); font-size: 0.85em; }
+        a { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<!-- ================= All artwork, drawn once ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <clipPath id="clipTile"><rect width="1024" height="1024" rx="230"/></clipPath>
+
+        <linearGradient id="gTileDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#181d29"/><stop offset="1" stop-color="#090c12"/>
+        </linearGradient>
+        <linearGradient id="gTileBV" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1d63e8"/><stop offset="1" stop-color="#6d28d9"/>
+        </linearGradient>
+        <linearGradient id="gTileLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5f8fd"/><stop offset="1" stop-color="#dde5f4"/>
+        </linearGradient>
+        <linearGradient id="gTileEL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e9eefc"/><stop offset="1" stop-color="#d6d9f3"/>
+        </linearGradient>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5c9bff"/><stop offset="1" stop-color="#1d63e8"/>
+        </linearGradient>
+        <linearGradient id="gBlueDeep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b56b8"/><stop offset="1" stop-color="#16346f"/>
+        </linearGradient>
+        <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/>
+        </linearGradient>
+        <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea6a12"/>
+        </linearGradient>
+        <linearGradient id="gVoice" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2dd9c9"/><stop offset="1" stop-color="#2f7bff"/>
+        </linearGradient>
+        <linearGradient id="gWaveWarm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8b5cf6"/><stop offset="0.5" stop-color="#ec4899"/>
+            <stop offset="1" stop-color="#fb923c"/>
+        </linearGradient>
+        <linearGradient id="gWaveE" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fb923c"/><stop offset="0.45" stop-color="#8b5cf6"/>
+            <stop offset="1" stop-color="#1d63e8"/>
+        </linearGradient>
+        <linearGradient id="gDBar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1d63e8"/>
+        </linearGradient>
+        <linearGradient id="gPaper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9edf6"/>
+        </linearGradient>
+
+        <!-- One stack plate: a rounded square rotated to a diamond, squashed flat. -->
+        <rect id="plateR" x="-300" y="-300" width="600" height="600" rx="130"
+              transform="scale(1,0.55) rotate(45)"/>
+        <clipPath id="clipPlateTop"><use href="#plateR" transform="translate(512,364)"/></clipPath>
+
+        <!-- The two lower plates, shared by A, B, C. -->
+        <g id="stackBase">
+            <use href="#plateR" transform="translate(512,660)" fill="url(#gOrange)" stroke="#0b0e14" stroke-width="12"/>
+            <use href="#plateR" transform="translate(512,512)" fill="url(#gPurple)" stroke="#0b0e14" stroke-width="12"/>
+        </g>
+        <!-- Top plate carrying the growth wave, shared by B and C. -->
+        <g id="plateTopWave">
+            <use href="#plateR" transform="translate(512,364)" fill="url(#gBlueDeep)" stroke="#0b0e14" stroke-width="12"/>
+            <g clip-path="url(#clipPlateTop)">
+                <path fill="url(#gWaveWarm)" opacity="0.95"
+                      d="M 60 560 C 150 545 200 430 300 428 C 380 426 420 505 500 492
+                         C 600 476 640 330 750 292 C 830 265 900 250 980 238 L 980 660 L 60 660 Z"/>
+                <path fill="none" stroke="#ffe3c2" stroke-width="16" stroke-linecap="round"
+                      d="M 60 560 C 150 545 200 430 300 428 C 380 426 420 505 500 492
+                         C 600 476 640 330 750 292 C 830 265 900 250 980 238"/>
+            </g>
+        </g>
+        <!-- The miniature voice badge C adds to the top plate's corner. -->
+        <g id="cBadge">
+            <rect x="786" y="296" width="124" height="136" rx="30" fill="#101828" opacity="0.6"/>
+            <rect x="798" y="334" width="24" height="60" rx="12" fill="url(#gVoice)"/>
+            <rect x="836" y="314" width="24" height="100" rx="12" fill="url(#gVoice)"/>
+            <rect x="874" y="327" width="24" height="74" rx="12" fill="url(#gVoice)"/>
+        </g>
+
+        <!-- D: five bars whose envelope rises — voice and growth in one shape. -->
+        <g id="dBars">
+            <rect x="206" y="570" width="92" height="220" rx="46"/>
+            <rect x="336" y="430" width="92" height="360" rx="46"/>
+            <rect x="466" y="490" width="92" height="300" rx="46"/>
+            <rect x="596" y="290" width="92" height="500" rx="46"/>
+            <rect x="726" y="150" width="92" height="640" rx="46"/>
+        </g>
+
+        <!-- E: the till roll, windows and badges. -->
+        <clipPath id="clipWinE"><rect x="312" y="234" width="400" height="370" rx="44"/></clipPath>
+        <clipPath id="clipWinES"><rect x="312" y="234" width="400" height="470" rx="44"/></clipPath>
+    </defs>
+
+    <!-- A · the plain stack -->
+    <symbol id="icon-a" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileDark)"/>
+            <use href="#stackBase"/>
+            <use href="#plateR" transform="translate(512,364)" fill="url(#gBlue)" stroke="#0b0e14" stroke-width="12"/>
+        </g>
+    </symbol>
+
+    <!-- B · the stack, top plate carrying the growth wave -->
+    <symbol id="icon-b" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileDark)"/>
+            <use href="#stackBase"/>
+            <use href="#plateTopWave"/>
+        </g>
+    </symbol>
+
+    <!-- C · B plus the voice bars in the corner: what was asked for -->
+    <symbol id="icon-c" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileDark)"/>
+            <use href="#stackBase"/>
+            <use href="#plateTopWave"/>
+            <use href="#cBadge"/>
+        </g>
+    </symbol>
+
+    <!-- D · one mark for all three ideas -->
+    <symbol id="icon-d" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileDark)"/>
+            <use href="#dBars" transform="translate(0,-64)" fill="#8b5cf6" opacity="0.55"/>
+            <use href="#dBars" fill="url(#gDBar)"/>
+        </g>
+    </symbol>
+
+    <!-- E · the till roll with a window on the wave, rules, and a voice badge -->
+    <symbol id="icon-e" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileBV)"/>
+            <path fill="url(#gPaper)"
+                  d="M 272 244 Q 272 184 332 184 L 692 184 Q 752 184 752 244 L 752 812
+                     L 712 856 L 672 812 L 632 856 L 592 812 L 552 856 L 512 812
+                     L 472 856 L 432 812 L 392 856 L 352 812 L 312 856 L 272 812 Z"/>
+            <rect x="312" y="234" width="400" height="370" rx="44" fill="#0e1630"/>
+            <g clip-path="url(#clipWinE)">
+                <path fill="url(#gWaveE)"
+                      d="M 300 540 C 360 528 390 452 450 450 C 510 448 530 500 580 488
+                         C 640 474 660 372 712 344 L 730 336 L 730 620 L 300 620 Z"/>
+                <path fill="none" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"
+                      d="M 300 540 C 360 528 390 452 450 450 C 510 448 530 500 580 488
+                         C 640 474 660 372 712 344 L 730 336"/>
+            </g>
+            <rect x="312" y="638" width="290" height="34" rx="17" fill="#2e6fe4"/>
+            <rect x="312" y="690" width="220" height="34" rx="17" fill="#2e6fe4"/>
+            <rect x="312" y="742" width="150" height="34" rx="17" fill="#2e6fe4"/>
+            <rect x="628" y="692" width="232" height="232" rx="60" fill="#0e1630"/>
+            <rect x="655" y="776" width="26" height="64" rx="13" fill="url(#gVoice)"/>
+            <rect x="693" y="756" width="26" height="104" rx="13" fill="url(#gVoice)"/>
+            <rect x="731" y="734" width="26" height="148" rx="13" fill="url(#gVoice)"/>
+            <rect x="769" y="756" width="26" height="104" rx="13" fill="url(#gVoice)"/>
+            <rect x="807" y="776" width="26" height="64" rx="13" fill="url(#gVoice)"/>
+        </g>
+    </symbol>
+
+    <!-- E-simplified · what has to go for E to survive small -->
+    <symbol id="icon-esimple" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileBV)"/>
+            <path fill="url(#gPaper)"
+                  d="M 272 244 Q 272 184 332 184 L 692 184 Q 752 184 752 244 L 752 812
+                     L 712 856 L 672 812 L 632 856 L 592 812 L 552 856 L 512 812
+                     L 472 856 L 432 812 L 392 856 L 352 812 L 312 856 L 272 812 Z"/>
+            <rect x="312" y="234" width="400" height="470" rx="44" fill="#0e1630"/>
+            <g clip-path="url(#clipWinES)">
+                <path fill="url(#gWaveE)"
+                      d="M 300 640 C 360 628 390 540 450 536 C 510 532 530 592 580 578
+                         C 640 560 660 430 712 396 L 730 386 L 730 720 L 300 720 Z"/>
+                <path fill="none" stroke="#fbbf24" stroke-width="20" stroke-linecap="round"
+                      d="M 300 640 C 360 628 390 540 450 536 C 510 532 530 592 580 578
+                         C 640 560 660 430 712 396 L 730 386"/>
+            </g>
+            <rect x="616" y="696" width="256" height="256" rx="66" fill="#0e1630"/>
+            <rect x="664" y="780" width="40" height="88" rx="20" fill="url(#gVoice)"/>
+            <rect x="724" y="750" width="40" height="148" rx="20" fill="url(#gVoice)"/>
+            <rect x="784" y="770" width="40" height="108" rx="20" fill="url(#gVoice)"/>
+        </g>
+    </symbol>
+
+    <!-- Light-variant attempts -->
+    <symbol id="icon-c-light" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileLight)"/>
+            <use href="#stackBase"/>
+            <use href="#plateTopWave"/>
+            <use href="#cBadge"/>
+        </g>
+    </symbol>
+    <symbol id="icon-d-light" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileLight)"/>
+            <use href="#dBars" transform="translate(0,-64)" fill="#8b5cf6" opacity="0.4"/>
+            <use href="#dBars" fill="url(#gDBar)"/>
+        </g>
+    </symbol>
+    <symbol id="icon-e-light" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="url(#gTileEL)"/>
+            <path fill="#ffffff" stroke="#141e3c" stroke-opacity="0.22" stroke-width="6"
+                  d="M 272 244 Q 272 184 332 184 L 692 184 Q 752 184 752 244 L 752 812
+                     L 712 856 L 672 812 L 632 856 L 592 812 L 552 856 L 512 812
+                     L 472 856 L 432 812 L 392 856 L 352 812 L 312 856 L 272 812 Z"/>
+            <rect x="312" y="234" width="400" height="370" rx="44" fill="#0e1630"/>
+            <g clip-path="url(#clipWinE)">
+                <path fill="url(#gWaveE)"
+                      d="M 300 540 C 360 528 390 452 450 450 C 510 448 530 500 580 488
+                         C 640 474 660 372 712 344 L 730 336 L 730 620 L 300 620 Z"/>
+                <path fill="none" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"
+                      d="M 300 540 C 360 528 390 452 450 450 C 510 448 530 500 580 488
+                         C 640 474 660 372 712 344 L 730 336"/>
+            </g>
+            <rect x="312" y="638" width="290" height="34" rx="17" fill="#2e6fe4"/>
+            <rect x="312" y="690" width="220" height="34" rx="17" fill="#2e6fe4"/>
+            <rect x="312" y="742" width="150" height="34" rx="17" fill="#2e6fe4"/>
+            <rect x="628" y="692" width="232" height="232" rx="60" fill="#0e1630"/>
+            <rect x="655" y="776" width="26" height="64" rx="13" fill="url(#gVoice)"/>
+            <rect x="693" y="756" width="26" height="104" rx="13" fill="url(#gVoice)"/>
+            <rect x="731" y="734" width="26" height="148" rx="13" fill="url(#gVoice)"/>
+            <rect x="769" y="756" width="26" height="104" rx="13" fill="url(#gVoice)"/>
+            <rect x="807" y="776" width="26" height="64" rx="13" fill="url(#gVoice)"/>
+        </g>
+    </symbol>
+
+    <!-- Silhouettes: the mark alone, one flat colour, no tile -->
+    <symbol id="sil-abc" viewBox="0 0 1024 1024">
+        <use href="#plateR" transform="translate(512,660)" fill="currentColor"/>
+        <use href="#plateR" transform="translate(512,512)" fill="currentColor"/>
+        <use href="#plateR" transform="translate(512,364)" fill="currentColor"/>
+    </symbol>
+    <symbol id="sil-d" viewBox="0 0 1024 1024">
+        <use href="#dBars" transform="translate(0,-64)" fill="currentColor"/>
+        <use href="#dBars" fill="currentColor"/>
+    </symbol>
+    <symbol id="sil-e" viewBox="0 0 1024 1024">
+        <path fill="currentColor" fill-rule="evenodd"
+              d="M 272 244 Q 272 184 332 184 L 692 184 Q 752 184 752 244 L 752 812
+                 L 712 856 L 672 812 L 632 856 L 592 812 L 552 856 L 512 812
+                 L 472 856 L 432 812 L 392 856 L 352 812 L 312 856 L 272 812 Z
+                 M 356 234 L 668 234 Q 712 234 712 278 L 712 560 Q 712 604 668 604
+                 L 356 604 Q 312 604 312 560 L 312 278 Q 312 234 356 234 Z"/>
+        <rect x="628" y="692" width="232" height="232" rx="60" fill="currentColor"/>
+    </symbol>
+
+    <!-- Neutral placeholder tiles for the home-screen mock. Invented, not real apps. -->
+    <symbol id="ph-1" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="#3a4254"/>
+            <circle cx="512" cy="512" r="200" fill="none" stroke="#cdd5e4" stroke-width="40"/>
+        </g>
+    </symbol>
+    <symbol id="ph-2" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="#33564a"/>
+            <path d="M 512 300 L 740 700 L 284 700 Z" fill="#d9e6dd"/>
+        </g>
+    </symbol>
+    <symbol id="ph-3" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="#565049"/>
+            <rect x="292" y="400" width="440" height="72" rx="36" fill="#e8e2da"/>
+            <rect x="292" y="552" width="300" height="72" rx="36" fill="#e8e2da"/>
+        </g>
+    </symbol>
+    <symbol id="ph-4" viewBox="0 0 1024 1024">
+        <g clip-path="url(#clipTile)">
+            <rect width="1024" height="1024" fill="#45436b"/>
+            <circle cx="512" cy="460" r="160" fill="none" stroke="#d5d3ee" stroke-width="40"/>
+            <circle cx="512" cy="700" r="52" fill="#d5d3ee"/>
+        </g>
+    </symbol>
+</svg>
+
+<div class="wrap">
+    <header>
+        <div class="kicker">Design review · 9 August 2026</div>
+        <h1>Icon options: the stack, one unified mark, and the till roll grown up</h1>
+        <p class="lede">The brief: take the layer stack he half-liked, put the growth wave on its top
+            plate, add the voice bars in a corner — and see whether that carries three ideas or
+            drowns in them. Candidates A–C walk that road step by step; D tries the same three ideas
+            as one mark; E is his own latest variation — the current till roll with a window onto the
+            wave and a voice badge. Everything here is drawn as vector, not AI-rendered, so what you
+            see at 29&nbsp;px is what iOS would show.</p>
+    </header>
+
+    <div class="note">
+        Working page, not linked from the site and not indexed. Delete the folder to take it down.
+        Sizes are rendered at CSS pixels equal to the asset's pixel count; on a 3&times; phone the
+        honest on-screen size is a third of that — the home-screen mock at the bottom shows it.
+        Since Xcode 26 an app ships <em>one</em> 1024&nbsp;px drawing with light, dark and tinted
+        variants — there is no per-size artwork any more, so a candidate that needs redrawing to
+        survive 29&nbsp;px does not have that option.
+    </div>
+
+    <div class="concept">
+        <h2>Baseline — the till roll shipping today</h2>
+        <p>Build 49's icon: white paper, torn edge, blue rules on a flat blue tile. Instantly legible
+            at every size and honest about receipts — but it says nothing about the two things that
+            make this app different: growth over time, and speaking an expense instead of typing it.
+            That gap is what this whole round is about.</p>
+        <div class="on-dark">
+            <div class="sizes">
+                <div class="swatch"><img src="current.png" width="180" height="180" alt=""><span>180 px · 60 pt @3x</span></div>
+                <div class="swatch"><img src="current.png" width="120" height="120" alt=""><span>120 px · 60 pt @2x</span></div>
+                <div class="swatch"><img src="current.png" width="87" height="87" alt=""><span>87 px · 29 pt @3x</span></div>
+                <div class="swatch"><img src="current.png" width="60" height="60" alt=""><span>60 px · 20 pt @3x</span></div>
+                <div class="swatch"><img src="current.png" width="29" height="29" alt=""><span>29 px · 29 pt @1x</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>A — the plain stack</h2>
+        <p>Three plates receding, blue over purple over orange. This is the baseline he is already
+            unsatisfied with, drawn properly so the next two steps have something to stand on. The
+            geometry is handsome and it survives every size as three tonal stripes — its failure is
+            not optical but semantic: plates of <em>what</em>? It could be a database, a delivery
+            app, a deck of anything. It stops working the moment you ask what it means.</p>
+        <div class="verdict weak">Means nothing specific — as he said himself</div>
+        <div class="hero"><div class="inner"><svg class="icon" width="1024" height="1024"><use href="#icon-a"/></svg><span>1024 px · App Store</span></div></div>
+        <div class="on-dark">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="180" height="180"><use href="#icon-a"/></svg><span>180 px · 60 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-a"/></svg><span>120 px · 60 pt @2x</span></div>
+                <div class="swatch"><svg class="icon" width="87" height="87"><use href="#icon-a"/></svg><span>87 px · 29 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-a"/></svg><span>60 px · 20 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="29" height="29"><use href="#icon-a"/></svg><span>29 px · 29 pt @1x</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>B — the stack, growth drawn on the top plate</h2>
+        <p>The top plate becomes a chart: a warm wave rising to the right across a deep blue ground.
+            At 1024 and 180 this is the strongest pure image on the page — the stack finally says
+            something. At 120 the wave still reads. At 87 it becomes a warm highlight rather than a
+            chart, and at 60 and 29 the top plate is simply a two-tone stripe: the drawing survives,
+            the <em>meaning</em> is only there above roughly 90&nbsp;px. That is an acceptable trade —
+            plenty of good icons carry detail that only the store size explains.</p>
+        <div class="verdict">Works — meaning fades below 87 px but nothing turns to mush</div>
+        <div class="hero"><div class="inner"><svg class="icon" width="1024" height="1024"><use href="#icon-b"/></svg><span>1024 px · App Store</span></div></div>
+        <div class="on-dark">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="180" height="180"><use href="#icon-b"/></svg><span>180 px · 60 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-b"/></svg><span>120 px · 60 pt @2x</span></div>
+                <div class="swatch"><svg class="icon" width="87" height="87"><use href="#icon-b"/></svg><span>87 px · 29 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-b"/></svg><span>60 px · 20 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="29" height="29"><use href="#icon-b"/></svg><span>29 px · 29 pt @1x</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>C — B plus the voice bars in the corner. What was asked for.</h2>
+        <p>Exactly the requested combination: stack for depth, wave for growth, voice bars small on
+            the top plate's corner. He suspected it might overload the picture, and he was right —
+            but look at <em>where</em>: at 1024 it is actually fine, a poster with a footnote. The
+            badge is one-eighth of the icon, so at 120 it is 15&nbsp;px of noise, at 60 it is
+            7&nbsp;px — a bright speck — and at 29 it is three pixels that read as dirt on the
+            screen. Three ideas on one tile means the third idea is always the size of dirt.
+            The overload is not visual clutter at full size; it is that the smallest passenger
+            dies first, and dies ugly.</p>
+        <div class="verdict weak">Confirmed: the suspicion of overload was right — below 120 px the badge is noise</div>
+        <div class="hero"><div class="inner"><svg class="icon" width="1024" height="1024"><use href="#icon-c"/></svg><span>1024 px · App Store</span></div></div>
+        <div class="on-dark">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="180" height="180"><use href="#icon-c"/></svg><span>180 px · 60 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-c"/></svg><span>120 px · 60 pt @2x</span></div>
+                <div class="swatch"><svg class="icon" width="87" height="87"><use href="#icon-c"/></svg><span>87 px · 29 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-c"/></svg><span>60 px · 20 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="29" height="29"><use href="#icon-c"/></svg><span>29 px · 29 pt @1x</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>D — the same three ideas as one mark</h2>
+        <p>Instead of three marks sharing a tile: an equalizer whose envelope is a growth curve. The
+            bars are a voice waveform; their rising outline is the chart; the violet echo behind each
+            bar is the depth the stack was providing. One shape, read three ways. It survives 29&nbsp;px
+            better than anything else here because bars are the most durable shape there is. Two
+            honest problems: at a glance it says <em>audio app</em> before it says <em>money</em> —
+            finance arrives only from context — and the echo caps disappear below 60&nbsp;px, though
+            they are garnish, not the message. It also quietly stays in the app's blue, which the
+            purple-and-orange candidates do not.</p>
+        <div class="verdict">The strongest pure mark — if the till roll were not already ours</div>
+        <div class="hero"><div class="inner"><svg class="icon" width="1024" height="1024"><use href="#icon-d"/></svg><span>1024 px · App Store</span></div></div>
+        <div class="on-dark">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="180" height="180"><use href="#icon-d"/></svg><span>180 px · 60 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-d"/></svg><span>120 px · 60 pt @2x</span></div>
+                <div class="swatch"><svg class="icon" width="87" height="87"><use href="#icon-d"/></svg><span>87 px · 29 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-d"/></svg><span>60 px · 20 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="29" height="29"><use href="#icon-d"/></svg><span>29 px · 29 pt @1x</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>E — his variation: the till roll with a window on the wave</h2>
+        <p>His own suggestion, drawn faithfully: the current till roll face-on, the upper two-thirds
+            of the paper opened into a window holding the growth wave, three printed rules below it,
+            the torn edge kept, and a voice-bar badge breaking the lower-right corner. It is the best
+            story on the page — receipt, growth and voice are all genuinely there, and it is a
+            <em>descendant</em> of the shipping icon rather than a replacement, which none of A–D can
+            claim. Now the cost. The printed rules are 34&nbsp;px tall in the drawing: at 87 they are
+            under 3&nbsp;px each and merge into grey mush, exactly as feared. The badge is 232&nbsp;px:
+            at 60 it is a 14&nbsp;px smudge with five sub-2-pixel bars, at 29 a 6&nbsp;px dot. Three
+            ideas, one drawing, and iOS only takes one drawing.</p>
+        <div class="verdict">The right idea, carrying two elements it cannot afford — see the duel below</div>
+        <div class="hero"><div class="inner"><svg class="icon" width="1024" height="1024"><use href="#icon-e"/></svg><span>1024 px · App Store</span></div></div>
+        <div class="on-dark">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="180" height="180"><use href="#icon-e"/></svg><span>180 px · 60 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-e"/></svg><span>120 px · 60 pt @2x</span></div>
+                <div class="swatch"><svg class="icon" width="87" height="87"><use href="#icon-e"/></svg><span>87 px · 29 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-e"/></svg><span>60 px · 20 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="29" height="29"><use href="#icon-e"/></svg><span>29 px · 29 pt @1x</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>E-simplified — what has to go for E to survive small</h2>
+        <p>The same idea minus what dies first: the printed rules are cut (the torn edge already says
+            "receipt" without them), the window grows to fill the freed space, and the badge keeps
+            three fat bars instead of five thin ones. Side by side at the small sizes the cost of
+            each element becomes visible rather than argued. At 60, simplified-E still shows a badge
+            with marks in it where E shows a smudge. At 29 both badges are just a bright dot — a
+            clean dot on the simplified one, a dirty one on E. If 29&nbsp;pt must be perfect the badge
+            is the next cut; a corner dot is tolerable, in the way an app's notification badge is,
+            but it no longer says voice. The roll, the window and the torn edge survive everywhere.</p>
+        <div class="verdict">Recommended — this or its badge-less version is the icon to take forward</div>
+        <div class="hero"><div class="inner"><svg class="icon" width="1024" height="1024"><use href="#icon-esimple"/></svg><span>1024 px · App Store</span></div></div>
+        <div class="on-dark">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="180" height="180"><use href="#icon-esimple"/></svg><span>180 px · 60 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-esimple"/></svg><span>120 px · 60 pt @2x</span></div>
+                <div class="swatch"><svg class="icon" width="87" height="87"><use href="#icon-esimple"/></svg><span>87 px · 29 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-esimple"/></svg><span>60 px · 20 pt @3x</span></div>
+                <div class="swatch"><svg class="icon" width="29" height="29"><use href="#icon-esimple"/></svg><span>29 px · 29 pt @1x</span></div>
+            </div>
+        </div>
+        <div class="pairlabel">The duel: E vs E-simplified where it hurts</div>
+        <div class="on-dark">
+            <div class="duel">
+                <div class="col">
+                    <div class="head">E · 87 / 60 / 29</div>
+                    <div class="row">
+                        <svg class="icon" width="87" height="87"><use href="#icon-e"/></svg>
+                        <svg class="icon" width="60" height="60"><use href="#icon-e"/></svg>
+                        <svg class="icon" width="29" height="29"><use href="#icon-e"/></svg>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="head">E-simplified · 87 / 60 / 29</div>
+                    <div class="row">
+                        <svg class="icon" width="87" height="87"><use href="#icon-esimple"/></svg>
+                        <svg class="icon" width="60" height="60"><use href="#icon-esimple"/></svg>
+                        <svg class="icon" width="29" height="29"><use href="#icon-esimple"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>The silhouette test — one flat colour, no gradients</h2>
+        <p>If a shape is unrecognisable in one colour, the icon is being carried by its gradient and
+            will not survive a tinted variant or a small size. The result is brutal and clarifying:
+            <strong>A, B and C all collapse into the same blob</strong> — the stack exists only as
+            colour separation, and the wave and badge vanish entirely, so all three share one
+            silhouette and it means nothing. <strong>D stays bars</strong> — fully recognisable,
+            the echo reading as stepped caps. <strong>E holds best of all</strong>: the torn edge is
+            unmistakable in silhouette — nothing else on a home screen has that edge — and the window
+            reads as a punched hole. The badge flattens into a corner bump, which is survivable. The
+            torn edge is, as suspected, the strongest single thing in this whole round.</p>
+        <div class="on-dark">
+            <div class="sizes" style="color:#fff">
+                <div class="swatch"><div class="tile" style="width:140px;height:140px"><svg width="118" height="118" viewBox="0 0 1024 1024"><use href="#sil-abc"/></svg></div><span>A / B / C — one shared blob</span></div>
+                <div class="swatch"><div class="tile" style="width:140px;height:140px"><svg width="118" height="118" viewBox="0 0 1024 1024"><use href="#sil-d"/></svg></div><span>D — still bars</span></div>
+                <div class="swatch"><div class="tile" style="width:140px;height:140px"><svg width="118" height="118" viewBox="0 0 1024 1024"><use href="#sil-e"/></svg></div><span>E — torn edge unmistakable</span></div>
+                <div class="swatch"><div class="tile" style="width:60px;height:60px"><svg width="50" height="50" viewBox="0 0 1024 1024"><use href="#sil-abc"/></svg></div><span>at 60</span></div>
+                <div class="swatch"><div class="tile" style="width:60px;height:60px"><svg width="50" height="50" viewBox="0 0 1024 1024"><use href="#sil-d"/></svg></div><span>at 60</span></div>
+                <div class="swatch"><div class="tile" style="width:60px;height:60px"><svg width="50" height="50" viewBox="0 0 1024 1024"><use href="#sil-e"/></svg></div><span>at 60</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>Tinted — approximated</h2>
+        <p>iOS 26's tinted mode takes a grayscale of the icon and washes it in the wallpaper's hue —
+            approximated here with a filter, so judge tonality, not the exact colour. Tonal contrast
+            is what survives: the stack keeps its steps, D keeps its bars, E keeps paper-against-window.
+            All five pass, because all five separate their elements by lightness and not only by hue.
+            This is the test the <em>silhouette</em> row fails for A–C — tinted is kinder than flat.</p>
+        <div class="on-dark tinted">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-a"/></svg><span>A</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-b"/></svg><span>B</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-c"/></svg><span>C</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-d"/></svg><span>D</span></div>
+                <div class="swatch"><svg class="icon" width="120" height="120"><use href="#icon-esimple"/></svg><span>E-simplified</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>Light variants — where the honesty is due</h2>
+        <p>Everything above is a glowing mark on near-black: a good dark icon, a plausible tinted,
+            and an unanswered question in the light. Attempts for the three that matter:
+            <strong>E is the only candidate with a natural light answer</strong> — paper is a
+            light-first object, so white-on-pale with a hairline simply works. <strong>D is
+            passable</strong> — solid bars survive a light ground, though they lose their glow and
+            some of their drama. <strong>C (standing in for A and B, which share its geometry) is
+            the weak one</strong>: on a light tile the stack flattens into a printed sticker — depth
+            made of glow has no glow to work with. A and B do not have a light answer yet, and it is
+            honest to say the stack family may simply not get one.</p>
+        <div class="on-light">
+            <div class="sizes">
+                <div class="swatch"><svg class="icon" width="140" height="140"><use href="#icon-e-light"/></svg><span>E light — natural</span></div>
+                <div class="swatch"><svg class="icon" width="140" height="140"><use href="#icon-d-light"/></svg><span>D light — passable</span></div>
+                <div class="swatch"><svg class="icon" width="140" height="140"><use href="#icon-c-light"/></svg><span>C light — a sticker</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-e-light"/></svg><span>E at 60</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-d-light"/></svg><span>D at 60</span></div>
+                <div class="swatch"><svg class="icon" width="60" height="60"><use href="#icon-c-light"/></svg><span>C at 60</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>On a home screen</h2>
+        <p>Icons at the size iOS actually draws them — 60&nbsp;pt tiles, which is the 180&nbsp;px asset
+            on a 3&times; display — at real grid spacing, among deliberately neutral placeholder tiles.
+            No real third-party app icon is reproduced here; the neighbours are invented. Top row has
+            the shipping icon; bottom row is E-simplified, D and C.</p>
+        <div class="mock">
+            <div class="grid">
+                <div class="app"><svg class="icon" width="60" height="60"><use href="#ph-1"/></svg><span>Field</span></div>
+                <div class="app"><svg class="icon" width="60" height="60"><use href="#ph-2"/></svg><span>Canopy</span></div>
+                <div class="app"><img src="current.png" width="60" height="60" alt=""><span>MyBang</span></div>
+                <div class="app"><svg class="icon" width="60" height="60"><use href="#ph-3"/></svg><span>Loom</span></div>
+                <div class="app"><svg class="icon" width="60" height="60"><use href="#icon-esimple"/></svg><span>MyBang</span></div>
+                <div class="app"><svg class="icon" width="60" height="60"><use href="#icon-d"/></svg><span>MyBang</span></div>
+                <div class="app"><svg class="icon" width="60" height="60"><use href="#icon-c"/></svg><span>MyBang</span></div>
+                <div class="app"><svg class="icon" width="60" height="60"><use href="#ph-4"/></svg><span>Quarry</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="concept">
+        <h2>The call</h2>
+        <p>Take <strong>E-simplified</strong> forward. It is the only candidate that is a descendant
+            of the icon people already have, the only one with a real light variant, and the owner of
+            the strongest silhouette on the page — the torn edge. Decide one thing about it: whether
+            the badge stays as a dot-at-29 compromise or goes entirely, leaving voice to the store
+            screenshots. <strong>D</strong> is the fallback if a pure mark is wanted — it beats
+            everything at small sizes and stays in the app's blue, but it trades away the receipt.
+            <strong>C</strong>, as built, answers the original question: the combination he suspected
+            would overload does overload, not at 1024 where it flatters, but at every size anyone
+            will actually live with. A and B are steps on the way, kept so the argument is visible.
+            One more note: A–C and E move the brand toward purple-and-orange while the app's accent
+            is blue — choosing them is also choosing to move the accent, or to accept the mismatch.</p>
+    </div>
+
+    <footer>
+        <a href="../">All review rounds</a> · Everything on this page is inline SVG drawn for this
+        round; the only raster is the shipping icon it argues against.
+    </footer>
+</div>
+</body>
+</html>
