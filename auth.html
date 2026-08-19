@@ -21,13 +21,19 @@
             padding: 12px 26px; border-radius: 999px;
             text-decoration: none; font-weight: 600;
         }
+        /* Present but quiet: it is for a shrinking set of installs, and making
+           it look like a second equal choice would send people to the wrong
+           one. */
+        .legacy { margin-top: 22px; font-size: 0.85em; opacity: 0.65; }
+        .legacy a { color: white; }
     </style>
 </head>
 <body>
     <div class="box">
         <h1>Returning to Fineza…</h1>
         <p>Your bank has finished. This page hands the result back to the app.</p>
-        <p><a class="button" id="fallback" href="mybang://auth">Open Fineza</a></p>
+        <p><a class="button" id="fallback" href="fineza://auth">Open Fineza</a></p>
+        <p class="legacy"><a id="legacy" href="mybang://auth">On an older build? Open it here instead</a></p>
     </div>
 
     <script>
@@ -35,14 +41,24 @@
         // applications, but the app is reached over a custom scheme. This page
         // is the bridge: it forwards the query string — the authorization code
         // and the state — straight on to the app, which is watching for the
-        // "mybang" scheme and closes the web session as soon as it sees it.
+        // "fineza" scheme and closes the web session as soon as it sees it.
         //
         // Nothing is stored or sent anywhere here: the parameters only travel
         // from this URL into the app on the same device.
+        //
+        // The second link exists because this page and the app have to agree on
+        // the scheme, and they are deployed separately — a page is live the
+        // moment it is pushed, a build only once it is installed. During that
+        // window an older install answers to "mybang" and nothing else, and a
+        // browser cannot be asked whether a scheme resolved, so the fallback
+        // has to be something a person can press rather than something the page
+        // can detect. It costs one line and can be deleted once no install
+        // predating the rename is left.
         (function () {
-            var target = 'mybang://auth' + window.location.search;
-            document.getElementById('fallback').setAttribute('href', target);
-            window.location.replace(target);
+            var query = window.location.search;
+            document.getElementById('fallback').setAttribute('href', 'fineza://auth' + query);
+            document.getElementById('legacy').setAttribute('href', 'mybang://auth' + query);
+            window.location.replace('fineza://auth' + query);
         })();
     </script>
 </body>
