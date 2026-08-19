@@ -1,0 +1,137 @@
+/*
+ * The site's palette, taken from the app's own Palette.swift rather than
+ * approximated. The two are meant to be recognisably one product, and the way
+ * that fails is by drift: five pages here had accumulated three generations of
+ * styling — a pink one, a blue one with tokens, and a blue one without — and no
+ * single place to fix them.
+ *
+ * Two of the app's design decisions are load-bearing and are carried over
+ * deliberately, because they are what makes it not look like 2014:
+ *
+ *   The page is plain white, or true black. The app used to sit on a grey and
+ *   that grey was the single most dated thing about it.
+ *
+ *   A card is held by a hairline, not a shadow. In light mode the card and the
+ *   page are both white, so the hairline is doing all of the separating — which
+ *   is the point. A grey slab behind every card is the thing that reads as old.
+ */
+
+:root {
+    /* Brand: the one colour that means "you can press this". */
+    --accent: #1D63E8;
+
+    /* Money, for anywhere the site quotes a figure. */
+    --money-out: #D73337;
+    --money-in: #008755;
+    --warn: #9A6A00;
+
+    /* Surfaces. */
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-edge: rgba(10, 15, 26, 0.10);
+    --top-wash: rgba(29, 99, 232, 0.05);
+
+    /* Text. --muted is Palette.secondaryText, which measures ~5.05:1 on white
+       and ~7.4:1 on black. The system greys it replaced measured 3.44:1 in
+       light, which is under the 4.5:1 body text is meant to clear — the same
+       fault this app spent a whole build sweeping out of its own screens. */
+    --ink: #1C1C1E;
+    --muted: #6B6F76;
+
+    /* One radius, one padding, one gap — as in Metrics. */
+    --radius: 20px;
+    --pad: 16px;
+    --gap: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --accent: #5C9BFF;
+        --money-out: #FA6863;
+        --money-in: #4BC98F;
+        --warn: #EDB345;
+        --bg: #000000;
+        --surface: #101318;
+        --surface-edge: rgba(255, 255, 255, 0.10);
+        --top-wash: rgba(92, 155, 255, 0.10);
+        --ink: #F2F2F7;
+        --muted: #98999E;
+    }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* The wash across the top of a page. Short on purpose — a couple of hundred
+   pixels — because a gradient running the whole height drifts out of register
+   with the content the moment anybody scrolls. Same reasoning as appBackground(). */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 260px;
+    background: linear-gradient(180deg, var(--top-wash), transparent);
+    pointer-events: none;
+    z-index: -1;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.25; }
+h1 { font-size: 2em; font-weight: 700; margin-bottom: 10px; }
+h2 { font-size: 1.3em; font-weight: 650; margin: 30px 0 14px; }
+
+p, li { margin-bottom: 12px; }
+ul { padding-left: 20px; }
+
+.muted, .subtitle { color: var(--muted); }
+.subtitle { margin-bottom: 30px; }
+
+/* The card: the page colour, held together by a hairline rather than a shadow. */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--surface-edge);
+    border-radius: var(--radius);
+    padding: 40px;
+}
+
+.container { max-width: 800px; margin: 0 auto; padding: 20px; }
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--surface-edge);
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+/* A pressable thing, shaped like the app's own. */
+.button {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.button:hover { text-decoration: none; opacity: 0.92; }
+
+/* Something worth pulling out of the flow — a promise, a warning. Tinted by a
+   wash of the accent rather than by a colour of its own, so it belongs. */
+.highlight {
+    background: var(--top-wash);
+    border: 1px solid var(--surface-edge);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 22px 0;
+}
+.highlight p { margin: 0; font-weight: 500; }

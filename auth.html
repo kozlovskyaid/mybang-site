@@ -4,28 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Returning to Fineza…</title>
-    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="style.css">
     <style>
+        /* This page is a doorway, not a document: nobody reads it, they pass
+           through it in under a second. So it centres one card and says one
+           thing, on the app's own page colour rather than the magenta gradient
+           it wore from the first iteration — a person arriving here has just
+           come from their bank and should recognise where they have landed. */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(180deg, #fa5a6b 0%, #d9388c 55%, #7a33b8 100%);
-            color: white; min-height: 100vh; margin: 0;
-            display: flex; align-items: center; justify-content: center;
-            text-align: center; padding: 24px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
         }
         .box { max-width: 420px; }
-        h1 { font-size: 1.4em; margin: 0 0 12px; }
-        p { opacity: 0.9; line-height: 1.55; margin: 0 0 18px; }
-        a.button {
-            display: inline-block; background: white; color: #b3245f;
-            padding: 12px 26px; border-radius: 999px;
-            text-decoration: none; font-weight: 600;
-        }
-        /* Present but quiet: it is for a shrinking set of installs, and making
-           it look like a second equal choice would send people to the wrong
-           one. */
-        .legacy { margin-top: 22px; font-size: 0.85em; opacity: 0.65; }
-        .legacy a { color: white; }
+        .box h1 { font-size: 1.4em; margin-bottom: 12px; }
+        .box p { color: var(--muted); margin-bottom: 20px; }
+        .legacy { margin-top: 26px; font-size: 0.85em; }
+        .legacy a { color: var(--muted); text-decoration: underline; }
     </style>
 </head>
 <body>

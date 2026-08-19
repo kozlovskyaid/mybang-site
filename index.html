@@ -5,64 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fineza — say it, and it's filed</title>
     <meta name="description" content="Fineza is a personal finance app for iPhone. Speak an expense and it becomes a filed entry. Receipts and invoices stay with the money they paid for. Budgets, split bills, watched wallets — all on your device.">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --bg: #f2f3f7;
-            --card: #ffffff;
-            --ink: #1c1c1e;
-            --muted: #6e6e73;
-            --accent: #3874f6;
-            --accent-ink: #2b62d9;
-            --hero-top: #4a90e8;
-            --hero-bottom: #1f66d8;
-            --line: rgba(0,0,0,0.08);
-            --shot-edge: rgba(0,0,0,0.12);
-            --badge-bg: #fff3e0;
-            --badge-ink: #a05a00;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0d0d10;
-                --card: #1a1a1f;
-                --ink: #f2f2f7;
-                --muted: #9a9aa2;
-                --accent: #5b8ff7;
-                --accent-ink: #7ca5f8;
-                --hero-top: #244f9e;
-                --hero-bottom: #122d61;
-                --line: rgba(255,255,255,0.1);
-                --shot-edge: rgba(255,255,255,0.16);
-                --badge-bg: #33270f;
-                --badge-ink: #e0a95c;
-            }
-        }
-        body {
+    <link rel="stylesheet" href="style.css">
+    <style>        body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.6; color: var(--ink); background: var(--bg);
         }
-        a { color: var(--accent-ink); text-decoration: none; }
+        a { color: var(--accent); text-decoration: none; }
         a:hover { text-decoration: underline; }
 
         .hero {
-            text-align: center; padding: 64px 24px 56px; color: #fff;
-            background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bottom) 100%);
+            text-align: center; padding: 72px 24px 56px;
+            border-bottom: 1px solid var(--surface-edge);
         }
         .app-icon {
             width: 112px; height: 112px; border-radius: 26px;
             margin: 0 auto 24px; display: block;
-            box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+            box-shadow: 0 10px 30px rgba(10, 15, 26, 0.18);
         }
         h1 { font-size: 2.6em; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-        .tagline { font-size: 1.25em; opacity: 0.95; max-width: 34em; margin: 0 auto; }
+        .tagline { font-size: 1.25em; color: var(--muted); max-width: 34em; margin: 0 auto; }
         .tagline b { font-weight: 650; }
-        .hero .sub { font-size: 0.95em; opacity: 0.75; margin-top: 14px; }
+        .hero .sub { font-size: 0.95em; color: var(--muted); margin-top: 14px; }
 
         .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
         .feature-row {
             display: flex; align-items: center; gap: 40px;
-            padding: 56px 0; border-bottom: 1px solid var(--line);
+            padding: 56px 0; border-bottom: 1px solid var(--surface-edge);
         }
         .feature-row:last-of-type { border-bottom: none; }
         .feature-row.flip { flex-direction: row-reverse; }
@@ -73,7 +42,7 @@
         .shot { flex: 0 1 320px; min-width: 240px; }
         .shot img {
             width: 100%; height: auto; display: block;
-            border-radius: 32px; border: 1px solid var(--shot-edge);
+            border-radius: 32px; border: 1px solid var(--surface-edge);
             box-shadow: 0 14px 40px rgba(0,0,0,0.18);
         }
         @media (max-width: 720px) {
@@ -82,26 +51,26 @@
             h1 { font-size: 2.1em; }
         }
 
-        .grid-section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+        .grid-section { padding: 56px 0; border-bottom: 1px solid var(--surface-edge); }
         .grid-section > h2 { text-align: center; font-size: 1.7em; margin-bottom: 30px; }
         .features {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 16px;
         }
         .feature {
-            background: var(--card); border-radius: 18px; padding: 24px;
-            border: 1px solid var(--line);
+            background: var(--surface); border-radius: 18px; padding: 24px;
+            border: 1px solid var(--surface-edge);
         }
         .feature .glyph { font-size: 30px; margin-bottom: 10px; }
         .feature h3 { font-size: 1.05em; margin-bottom: 6px; }
         .feature p { font-size: 0.92em; color: var(--muted); }
 
         .banksync {
-            margin: 56px 0; background: var(--card); border: 1px solid var(--line);
+            margin: 56px 0; background: var(--surface); border: 1px solid var(--surface-edge);
             border-radius: 20px; padding: 32px;
         }
         .banksync .badge {
-            display: inline-block; background: var(--badge-bg); color: var(--badge-ink);
+            display: inline-block; background: var(--top-wash); color: var(--warn);
             font-size: 0.8em; font-weight: 650; letter-spacing: 0.02em;
             padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
             text-transform: uppercase;
@@ -112,12 +81,12 @@
 
         .privacy-note {
             margin: 0 0 48px; text-align: center;
-            background: var(--card); border: 1px solid var(--line);
+            background: var(--surface); border: 1px solid var(--surface-edge);
             border-radius: 16px; padding: 22px 26px; color: var(--muted);
         }
         .privacy-note b { color: var(--ink); }
         .requires { text-align: center; color: var(--muted); font-size: 0.9em; padding-bottom: 28px; }
-        .links { text-align: center; padding: 24px 20px 48px; border-top: 1px solid var(--line); }
+        .links { text-align: center; padding: 24px 20px 48px; border-top: 1px solid var(--surface-edge); }
         .links a { margin: 0 14px; font-size: 0.95em; }
     </style>
 </head>
