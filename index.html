@@ -5,228 +5,427 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fineza — say it, and it's filed</title>
     <meta name="description" content="Fineza is a personal finance app for iPhone. Speak an expense and it becomes a filed entry. Receipts and invoices stay with the money they paid for. Budgets, split bills, watched wallets — all on your device.">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="icon-light-192.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="icon-192.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="icon-light.png">
     <link rel="stylesheet" href="style.css">
-    <style>        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6; color: var(--ink); background: var(--bg);
+    <style>
+        /*
+         * The landing page. Tokens come from style.css (the app's own palette);
+         * only what this page adds lives here. No framework, no fonts to fetch,
+         * one script of a few dozen lines for the demo — the page is meant to
+         * be as light as the promise it makes.
+         */
+        :root {
+            --fill: rgba(10, 15, 26, 0.05);
+            --warn-bg: rgba(154, 106, 0, 0.10);
+            --shadow: 0 18px 50px rgba(10, 15, 26, 0.10);
         }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        .hero {
-            text-align: center; padding: 72px 24px 56px;
-            border-bottom: 1px solid var(--surface-edge);
-        }
-        .app-icon {
-            width: 112px; height: 112px; border-radius: 26px;
-            margin: 0 auto 24px; display: block;
-            box-shadow: 0 10px 30px rgba(10, 15, 26, 0.18);
-        }
-        h1 { font-size: 2.6em; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-        .tagline { font-size: 1.25em; color: var(--muted); max-width: 34em; margin: 0 auto; }
-        .tagline b { font-weight: 650; }
-        .hero .sub { font-size: 0.95em; color: var(--muted); margin-top: 14px; }
-
-        .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-        .feature-row {
-            display: flex; align-items: center; gap: 40px;
-            padding: 56px 0; border-bottom: 1px solid var(--surface-edge);
-        }
-        .feature-row:last-of-type { border-bottom: none; }
-        .feature-row.flip { flex-direction: row-reverse; }
-        .feature-copy { flex: 1 1 24em; }
-        .feature-copy h2 { font-size: 1.7em; letter-spacing: -0.01em; margin-bottom: 12px; }
-        .feature-copy p { color: var(--muted); margin-bottom: 12px; }
-        .feature-copy p b { color: var(--ink); font-weight: 600; }
-        .shot { flex: 0 1 320px; min-width: 240px; }
-        .shot img {
-            width: 100%; height: auto; display: block;
-            border-radius: 32px; border: 1px solid var(--surface-edge);
-            box-shadow: 0 14px 40px rgba(0,0,0,0.18);
-        }
-        @media (max-width: 720px) {
-            .feature-row, .feature-row.flip { flex-direction: column; padding: 40px 0; }
-            .shot { flex-basis: auto; width: min(320px, 82vw); }
-            h1 { font-size: 2.1em; }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --fill: rgba(255, 255, 255, 0.07);
+                --warn-bg: rgba(237, 179, 69, 0.14);
+                --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+            }
         }
 
-        .grid-section { padding: 56px 0; border-bottom: 1px solid var(--surface-edge); }
-        .grid-section > h2 { text-align: center; font-size: 1.7em; margin-bottom: 30px; }
-        .features {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 16px;
-        }
-        .feature {
-            background: var(--surface); border-radius: 18px; padding: 24px;
-            border: 1px solid var(--surface-edge);
-        }
-        .feature .glyph { font-size: 30px; margin-bottom: 10px; }
-        .feature h3 { font-size: 1.05em; margin-bottom: 6px; }
-        .feature p { font-size: 0.92em; color: var(--muted); }
+        body { font-size: 17px; line-height: 1.5; }
+        b, strong { font-weight: 600; color: var(--ink); }
+        h1, h2, h3 { margin: 0; }
+        p { margin: 0; text-wrap: pretty; }
+        svg { flex: 0 0 auto; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+        .tnum { font-variant-numeric: tabular-nums; }
+        .button { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; padding: 14px 26px; transition: opacity .15s ease, transform .15s ease; }
+        .button:active { transform: scale(0.985); }
+        .button.small { font-size: 15px; padding: 10px 18px; }
 
-        .banksync {
-            margin: 56px 0; background: var(--surface); border: 1px solid var(--surface-edge);
-            border-radius: 20px; padding: 32px;
-        }
-        .banksync .badge {
-            display: inline-block; background: var(--top-wash); color: var(--warn);
-            font-size: 0.8em; font-weight: 650; letter-spacing: 0.02em;
-            padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-        .banksync h2 { font-size: 1.4em; margin-bottom: 10px; }
-        .banksync p { color: var(--muted); margin-bottom: 10px; }
-        .banksync p:last-child { margin-bottom: 0; }
+        /* Nav */
+        .nav { border-bottom: 1px solid var(--surface-edge); }
+        .nav .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 650; font-size: 18px; letter-spacing: -0.01em; }
+        .brand:hover { text-decoration: none; }
+        .brand img { width: 36px; height: 36px; border-radius: 9px; display: block; }
+        .nav-links { display: flex; align-items: center; gap: 32px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+        .nav-links a { color: var(--muted); }
+        .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-        .privacy-note {
-            margin: 0 0 48px; text-align: center;
-            background: var(--surface); border: 1px solid var(--surface-edge);
-            border-radius: 16px; padding: 22px 26px; color: var(--muted);
+        /* Hero */
+        .hero { padding: 80px 0 72px; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 72px; align-items: center; }
+        .hero-copy { display: flex; flex-direction: column; gap: 22px; }
+        .kicker { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+        .kicker span:nth-child(even) { opacity: .5; }
+        h1 { font-size: 66px; line-height: 1.02; font-weight: 750; letter-spacing: -0.03em; text-wrap: balance; }
+        .lede { font-size: 21px; line-height: 1.45; color: var(--muted); max-width: 30em; }
+        .cta-row { display: flex; align-items: center; gap: 18px; margin-top: 8px; flex-wrap: wrap; }
+        .cta-row .more { font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
+        .quiet { display: flex; align-items: flex-start; gap: 8px; color: var(--muted); font-size: 15px; }
+        .quiet svg { margin-top: 3px; }
+
+        /* The demo, shaped like the app's own entry sheet */
+        .demo {
+            background: var(--surface); border: 1px solid var(--surface-edge); border-radius: 28px;
+            padding: 22px 22px 20px; box-shadow: var(--shadow);
+            display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 460px; justify-self: end;
         }
-        .privacy-note b { color: var(--ink); }
-        .requires { text-align: center; color: var(--muted); font-size: 0.9em; padding-bottom: 28px; }
-        .links { text-align: center; padding: 24px 20px 48px; border-top: 1px solid var(--surface-edge); }
-        .links a { margin: 0 14px; font-size: 0.95em; }
+        .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .demo-head .label { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+        .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--fill); padding: 4px 10px; border-radius: 999px; }
+        .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+        .demo.is-listening .status { color: var(--money-out); }
+        .demo.is-parsed .status { color: var(--money-in); }
+        .phrases { display: flex; flex-direction: column; gap: 8px; }
+        .phrase {
+            display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+            font: inherit; color: var(--ink); cursor: pointer; min-height: 44px;
+            background: var(--surface); border: 1.5px solid var(--surface-edge); border-radius: 14px; padding: 10px 12px;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+        .phrase:hover { transform: translateY(-1px); }
+        .phrase:active { transform: scale(0.98); }
+        .phrase[aria-pressed="true"] { background: var(--top-wash); border-color: var(--accent); }
+        .phrase .lang { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); background: var(--fill); padding: 3px 7px; border-radius: 6px; }
+        .phrase .text { font-size: 15px; line-height: 1.3; }
+        .wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 40px; }
+        .wave i { display: block; width: 4px; height: 6px; border-radius: 2px; background: var(--muted); opacity: .55; transition: height .25s ease; }
+        .demo.is-listening .wave i { background: var(--accent); opacity: 1; animation: wave .9s ease-in-out infinite; }
+        .demo.is-parsed .wave i { background: var(--accent); opacity: .35; height: 10px; }
+        @keyframes wave { 0%, 100% { height: 6px; } 50% { height: 34px; } }
+        .amount { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+        .amount .sign { font-size: 30px; color: var(--muted); font-weight: 500; }
+        .amount .num { font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+        .amount .cur { font-size: 26px; color: var(--muted); font-weight: 500; }
+        .field { border: 1px solid var(--surface-edge); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; background: var(--bg); color: var(--muted); font-size: 16px; }
+        .field svg { color: var(--muted); }
+        .demo.is-parsed .field { color: var(--ink); }
+        .cats { display: flex; gap: 6px; flex-wrap: wrap; }
+        .cat { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--fill); color: var(--muted); border: 1.5px solid transparent; }
+        .cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+        .cat.on { background: var(--top-wash); color: var(--accent); border-color: var(--accent); }
+        .demo-foot { display: flex; align-items: center; gap: 10px; }
+        .account { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--surface-edge); border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 500; }
+        .save { flex: 1 1 auto; text-align: center; font-weight: 600; font-size: 15px; padding: 11px 16px; border-radius: 12px; background: var(--fill); color: var(--muted); transition: background .2s ease, color .2s ease; }
+        .demo.is-parsed .save { background: var(--accent); color: #fff; }
+        .demo-note { font-size: 12.5px; color: var(--muted); text-align: center; }
+        @media (prefers-reduced-motion: reduce) {
+            .demo.is-listening .wave i { animation: none; height: 20px; }
+            .phrase, .button { transition: none; }
+        }
+
+        /* The three beats */
+        .beat { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 72px; align-items: center; padding: 64px 0; border-top: 1px solid var(--surface-edge); }
+        .beat.flip { grid-template-columns: 320px minmax(0, 1fr); }
+        .beat.flip .beat-copy { order: 2; }
+        .beat.last { border-bottom: 1px solid var(--surface-edge); }
+        .beat-copy { display: flex; flex-direction: column; gap: 14px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 14px; font-weight: 600; }
+        .beat h2 { font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+        .beat p { color: var(--muted); font-size: 18px; }
+        .shot { border-radius: 32px; overflow: hidden; border: 1px solid var(--surface-edge); box-shadow: var(--shadow); background: var(--surface); }
+        .shot img { width: 100%; height: auto; display: block; }
+
+        /* The rest */
+        .rest { padding: 64px 0 24px; }
+        .rest h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 32px; }
+        .rest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
+        .rest-item { display: flex; flex-direction: column; gap: 10px; }
+        .rest-item .glyph { width: 40px; height: 40px; border-radius: 12px; background: var(--top-wash); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+        .rest-item h3 { font-size: 17px; font-weight: 650; }
+        .rest-item p { font-size: 15px; color: var(--muted); }
+
+        /* Privacy */
+        .privacy { padding: 56px 0 0; }
+        .privacy-card { background: var(--top-wash); border: 1px solid var(--surface-edge); border-radius: 24px; padding: 40px 44px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 48px; align-items: center; }
+        .privacy-card h2 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; text-wrap: balance; }
+        .privacy-card p { color: var(--muted); }
+        .checks { display: flex; flex-direction: column; gap: 14px; font-weight: 600; }
+        .checks li { display: flex; align-items: center; gap: 12px; margin: 0; }
+        .checks .tick { width: 28px; height: 28px; border-radius: 50%; background: var(--money-in); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+        ul.checks { list-style: none; padding: 0; margin: 0; }
+
+        /* Bank sync, honestly */
+        .banksync { padding: 24px 0 0; }
+        .banksync-card { border: 1px solid var(--surface-edge); border-radius: 20px; padding: 22px 28px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .badge { display: inline-block; background: var(--warn-bg); color: var(--warn); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+        .banksync-card p { flex: 1 1 28em; color: var(--muted); font-size: 16px; }
+
+        /* Closing */
+        .closing { padding: 88px 0 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+        .closing img { width: 72px; height: 72px; border-radius: 17px; box-shadow: var(--shadow); display: block; }
+        .closing h2 { font-size: 40px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; }
+        .closing .lede { font-size: 18px; }
+        .closing .requires { color: var(--muted); font-size: 14px; }
+        .footer { padding: 24px 0 40px; border-top: 1px solid var(--surface-edge); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-top: 0; }
+        .footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+        .footer a { color: inherit; }
+
+        @media (max-width: 900px) {
+            .hero { padding: 56px 0 48px; }
+            .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+            .demo { justify-self: stretch; max-width: none; }
+            h1 { font-size: 52px; }
+            .beat, .beat.flip { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 48px 0; }
+            .beat.flip .beat-copy { order: 0; }
+            .shot { width: min(300px, 100%); justify-self: center; }
+            .rest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+            .privacy-card { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 28px; }
+        }
+        @media (max-width: 600px) {
+            .wrap { padding: 0 20px; }
+            .nav .wrap { height: 60px; }
+            .nav-links { display: none; }
+            .nav .button.small { font-size: 14px; padding: 9px 14px; min-height: 44px; }
+            .hero { padding: 40px 0 32px; }
+            .hero-copy { gap: 16px; }
+            h1 { font-size: 46px; }
+            .lede { font-size: 18px; }
+            .cta-row .button { width: 100%; justify-content: center; }
+            .demo { padding: 18px 16px 16px; border-radius: 24px; }
+            .amount .num { font-size: 46px; }
+            .beat h2 { font-size: 28px; }
+            .beat p { font-size: 16px; }
+            .shot { width: min(270px, 100%); }
+            .rest-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            .rest-item { flex-direction: row; align-items: flex-start; gap: 14px; }
+            .rest-item h3 { margin-bottom: 4px; }
+            .privacy-card h2 { font-size: 24px; }
+            .closing { padding: 56px 0 28px; }
+            .closing h2 { font-size: 32px; }
+            .closing .button { align-self: stretch; justify-content: center; }
+        }
     </style>
 </head>
 <body>
-    <div class="hero">
-        <img class="app-icon" src="icon.png" alt="Fineza app icon — a till roll carrying a spending chart and a voice waveform, on indigo">
-        <h1>Fineza</h1>
-        <p class="tagline"><b>Say "twelve fifty on groceries at Mercadona"</b> — and it's an entry, categorised, waiting for your OK. A finance app for people who'd rather talk than type.</p>
-        <p class="sub">For iPhone · iOS 26 · your ledger never leaves your device</p>
-    </div>
 
-    <div class="container">
+    <!-- The two download buttons point at "#" until there is a store or TestFlight link. Replace both hrefs. -->
 
-        <div class="feature-row">
-            <div class="feature-copy">
-                <h2>Speak, glance, save</h2>
-                <p>The microphone is one tap away on every screen. Say what happened — in English, Spanish or Russian, numbers as words included — and Fineza works out the <b>amount, the merchant and the category</b> on the device. Nothing is saved until you've seen it.</p>
-                <p>The same sheet handles <b>spending, transfers and debts</b>, takes a typed entry when a bar is too loud, and scans a receipt — one purchase, or every line of it.</p>
-            </div>
-            <div class="shot"><picture>
-                <source media="(prefers-color-scheme: dark)" srcset="shots/voice-dark.jpg">
-                <img src="shots/voice-light.jpg" width="840" height="1826" alt="The entry sheet listening, with spending, transfer and debt modes and category chips">
-            </picture></div>
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="icon-192.png"><img src="icon-light-192.png" alt="" width="36" height="36"></picture>Fineza</a>
+            <nav class="nav-links">
+                <a href="#how">How it works</a>
+                <a href="#privacy">Privacy</a>
+                <a href="support.html">Support</a>
+            </nav>
+            <a class="button small" href="#">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M10 18h4"></path></svg>
+                Download for iPhone
+            </a>
         </div>
+    </header>
 
-        <div class="feature-row flip">
-            <div class="feature-copy">
-                <h2>One screen that answers "how am I doing?"</h2>
-                <p>Spent and left, side by side — with the month's ceiling under them saying exactly what it counts: <b>"€415.55 of €550.00 a month · Housing and Utilities are not counted."</b></p>
-                <p>Below it, where the money went, drawn so the categories can be compared at a glance and opened by finger.</p>
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <div class="kicker"><span>For iPhone</span><span>·</span><span>iOS 26</span><span>·</span><span>English, Spanish, Russian</span></div>
+                <h1>Say it.<br>It's filed.</h1>
+                <p class="lede">Speak an expense the way you'd tell a friend. Fineza works out the <b>amount, the merchant and the category</b> on your iPhone, and shows you the entry before it saves a thing.</p>
+                <div class="cta-row">
+                    <a class="button" href="#">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                        Download for iPhone
+                    </a>
+                    <a class="more" href="#how">See how it works
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                    </a>
+                </div>
+                <p class="quiet">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+                    <span>No account, no analytics, no server of ours. Your ledger never leaves your device.</span>
+                </p>
+            </div>
+
+            <div class="demo" id="demo">
+                <div class="demo-head">
+                    <span class="label">Try it — tap a phrase</span>
+                    <span class="status" id="demo-status" aria-live="polite">Ready</span>
+                </div>
+                <div class="phrases">
+                    <button class="phrase" type="button" aria-pressed="false" data-amount="12.50" data-currency="EUR" data-merchant="Mercadona" data-cat="Groceries"><span class="lang">EN</span><span class="text">“twelve fifty on groceries at Mercadona”</span></button>
+                    <button class="phrase" type="button" aria-pressed="false" data-amount="8.00" data-currency="EUR" data-merchant="Toma" data-cat="Eating out"><span class="lang">ES</span><span class="text">“ocho euros de café en Toma”</span></button>
+                    <button class="phrase" type="button" aria-pressed="false" data-amount="1,200.00" data-currency="RUB" data-merchant="Taxi" data-cat="Transport"><span class="lang">RU</span><span class="text">“тысяча двести на такси”</span></button>
+                </div>
+                <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="amount tnum"><span class="sign">–</span><span class="num" id="demo-amount">0</span><span class="cur" id="demo-currency">EUR</span></div>
+                <div class="field">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h10"></path><path d="M4 17h7"></path></svg>
+                    <span id="demo-merchant">What was it for?</span>
+                </div>
+                <div class="cats" id="demo-cats">
+                    <span class="cat on" style="--dot: #8A8F98" data-cat="Other">Other</span>
+                    <span class="cat" style="--dot: #D9772F" data-cat="Eating out">Eating out</span>
+                    <span class="cat" style="--dot: #4C9A5A" data-cat="Groceries">Groceries</span>
+                    <span class="cat" style="--dot: #2F8FD1" data-cat="Transport">Transport</span>
+                </div>
+                <div class="demo-foot">
+                    <span class="account">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"></rect><circle cx="12" cy="12.5" r="2.5"></circle></svg>
+                        Cash
+                    </span>
+                    <span class="save">Save</span>
+                </div>
+                <p class="demo-note">An illustration. In the app, the words are understood on your iPhone — offline.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how" class="wrap">
+        <div class="beat">
+            <div class="beat-copy">
+                <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>Overview</span>
+                <h2>One screen that answers “how am I doing?”</h2>
+                <p>Spent and left, side by side — with the month's ceiling under them saying exactly what it counts: <b>“€415.55 of €550.00 a month · Housing and Utilities are not counted.”</b></p>
+                <p>Below it, where the money went — drawn so categories can be compared at a glance and opened with a finger.</p>
             </div>
             <div class="shot"><picture>
                 <source media="(prefers-color-scheme: dark)" srcset="shots/overview-dark.jpg">
-                <img src="shots/overview-light.jpg" width="840" height="1826" alt="Overview: spent and left side by side, the monthly ceiling with exclusions, and a category donut">
+                <img src="shots/overview-light.jpg" width="840" height="1826" loading="lazy" decoding="async" alt="Overview: spent and left side by side, the monthly ceiling with exclusions, and a category donut">
             </picture></div>
         </div>
 
-        <div class="feature-row">
-            <div class="feature-copy">
-                <h2>Papers stay with the money</h2>
-                <p>An invoice or a photographed receipt attaches to its transaction, carries tags — <b>Hacienda, Work, whatever your life files under</b> — and a whole period goes out as one archive: files named after their purchases, with a manifest CSV an accountant can actually read.</p>
-                <p>A tag can carry a schedule. The app reminds you when a quarter's batch is due — and <b>never sends anything by itself</b>.</p>
+        <div class="beat flip">
+            <div class="beat-copy">
+                <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M9 12h6"></path><path d="M9 16h6"></path></svg>Papers</span>
+                <h2>Receipts and invoices stay with the money they paid for</h2>
+                <p>A scanned till roll or a PDF invoice attaches to its transaction and carries tags — <b>Hacienda, Work, whatever your life files under.</b> A whole quarter goes out as one archive: files named after their purchases, with a manifest CSV an accountant can actually read.</p>
+                <p>A tag can carry a schedule. Fineza reminds you when the batch is due — and never sends anything by itself.</p>
             </div>
             <div class="shot"><picture>
                 <source media="(prefers-color-scheme: dark)" srcset="shots/papers-dark.jpg">
-                <img src="shots/papers-light.jpg" width="840" height="1826" alt="The Documents screen: papers waiting to be filed and papers filed under tags">
+                <img src="shots/papers-light.jpg" width="840" height="1826" loading="lazy" decoding="async" alt="The Documents screen: papers waiting to be filed and papers filed under tags">
             </picture></div>
         </div>
 
-        <div class="feature-row flip">
-            <div class="feature-copy">
-                <h2>Budgets that watch the pace</h2>
-                <p>A ceiling on the whole month — minus the categories you tell it to ignore — plus per-category budgets under it. Each one knows whether you're <b>ahead of pace, and what this pace would cost by the 31st</b>.</p>
-                <p>The same cards live on the Home Screen as widgets, drawn by the same code, so they can never disagree with the app.</p>
-            </div>
-            <div class="shot"><picture>
-                <source media="(prefers-color-scheme: dark)" srcset="shots/budgets-dark.jpg">
-                <img src="shots/budgets-light.jpg" width="840" height="1826" alt="Budgets: the whole-month ceiling and per-category budgets with pace rings">
-            </picture></div>
-        </div>
-
-        <div class="feature-row">
-            <div class="feature-copy">
-                <h2>Every account, one pile of cards</h2>
-                <p>Cash, bank accounts, and <b>crypto wallets watched read-only</b> — the app holds nothing but the address, and says what the wallet is worth with the converted figure honestly marked as an estimate.</p>
-                <p>History keeps the whole story searchable — merchant, amount, even a line off a receipt — and a paper that hasn't found its purchase yet waits above the tab bar until it has.</p>
-            </div>
-            <div class="shot"><picture>
-                <source media="(prefers-color-scheme: dark)" srcset="shots/accounts-dark.jpg">
-                <img src="shots/accounts-light.jpg" width="840" height="1826" alt="Accounts: cash, bank accounts and their monthly flows as stacked cards">
-            </picture></div>
-        </div>
-
-        <div class="feature-row flip">
-            <div class="feature-copy">
+        <div class="beat last">
+            <div class="beat-copy">
+                <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><circle cx="17" cy="9" r="3"></circle><path d="M16 20a5.5 5.5 0 0 1 5.5-5"></path></svg>Split bills</span>
                 <h2>Dinner for five, one payer</h2>
-                <p>Split any transaction — a receipt by its lines, a plain bill into shares — and the shares become <b>debts in people's names, netted per person</b>. The odd cent goes to whoever paid, and the app says so out loud.</p>
-                <p>Settling records the money coming back. Writing off records nothing — the money left the day you paid, and that day already has its row.</p>
+                <p>Split a receipt by its lines or a plain bill into shares, and the shares become <b>debts in people's names, netted per person.</b> The odd cent goes to whoever paid, and the app says so out loud.</p>
+                <p>Settling records the money coming back. History keeps the whole story searchable — merchant, amount, even a line off a receipt.</p>
             </div>
             <div class="shot"><picture>
                 <source media="(prefers-color-scheme: dark)" srcset="shots/history-dark.jpg">
-                <img src="shots/history-light.jpg" width="840" height="1826" alt="History: transactions grouped by day, with pending rows marked and a paper waiting to be filed">
+                <img src="shots/history-light.jpg" width="840" height="1826" loading="lazy" decoding="async" alt="History: transactions grouped by day, with pending rows marked and a paper waiting to be filed">
             </picture></div>
         </div>
+    </section>
 
-        <div class="grid-section">
-            <h2>And the rest of it</h2>
-            <div class="features">
-                <div class="feature">
-                    <div class="glyph">🗂️</div>
-                    <h3>Categories that are yours</h3>
-                    <p>Rename them, recolour them, put subcategories under them. Recategorise a merchant once and Fineza remembers it the next time that name comes around.</p>
-                </div>
-                <div class="feature">
-                    <div class="glyph">📲</div>
-                    <h3>Widget, Control Center &amp; Siri</h3>
-                    <p>Month total and top categories on the Home Screen, budget cards beside them, one-tap amounts for cash, a Control Center button and Siri phrases.</p>
-                </div>
-                <div class="feature">
-                    <div class="glyph">💶</div>
-                    <h3>Amounts that add up</h3>
-                    <p>Money is kept in whole minor units at each currency's own precision. Where currencies differ, both are shown — no rate is ever invented.</p>
-                </div>
-                <div class="feature">
-                    <div class="glyph">📤</div>
-                    <h3>Your data, portable</h3>
-                    <p>Export the whole ledger as CSV whenever you want it, and bring history in from a file — including a Zen Money export.</p>
-                </div>
-                <div class="feature">
-                    <div class="glyph">🧾</div>
-                    <h3>Receipts, read properly</h3>
-                    <p>Scan a till roll or open a PDF invoice. The lines are shown for you to untick the wrong one — the total is never invented.</p>
-                </div>
-                <div class="feature">
-                    <div class="glyph">📱</div>
-                    <h3>Kept on your iPhone</h3>
-                    <p>The ledger and every document live in Fineza's own container on your device, and travel only in your own device backup.</p>
-                </div>
+    <section class="rest wrap">
+        <h2>And the rest of it</h2>
+        <div class="rest-grid">
+            <div class="rest-item">
+                <span class="glyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+                <div><h3>Categories that are yours</h3><p>Rename them, recolour them, put subcategories under them. Recategorise a merchant once and Fineza remembers it the next time that name comes around.</p></div>
+            </div>
+            <div class="rest-item">
+                <span class="glyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="8" rx="2"></rect><rect x="13" y="4" width="8" height="8" rx="2"></rect><rect x="3" y="14" width="8" height="6" rx="2"></rect><rect x="13" y="14" width="8" height="6" rx="2"></rect></svg></span>
+                <div><h3>Widget, Control Center &amp; Siri</h3><p>Month total and top categories on the Home Screen, budget cards beside them, one-tap amounts for cash, a Control Center button and Siri phrases.</p></div>
+            </div>
+            <div class="rest-item">
+                <span class="glyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5a3.5 3.5 0 1 0 0 5"></path><path d="M8 11h5"></path><path d="M8 13h5"></path></svg></span>
+                <div><h3>Amounts that add up</h3><p>Money is kept in whole minor units at each currency's own precision. Where currencies differ, both are shown — no rate is ever invented.</p></div>
+            </div>
+            <div class="rest-item">
+                <span class="glyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg></span>
+                <div><h3>Your data, portable</h3><p>Export the whole ledger as CSV whenever you want it, and bring history in from a file — including a Zen Money export.</p></div>
+            </div>
+            <div class="rest-item">
+                <span class="glyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"></path><path d="M9 8h6"></path><path d="M9 12h6"></path></svg></span>
+                <div><h3>Receipts, read properly</h3><p>Scan a till roll or open a PDF invoice. The lines are shown for you to untick the wrong one — the total is never invented.</p></div>
+            </div>
+            <div class="rest-item">
+                <span class="glyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0v1"></path><path d="M12 4v16"></path><path d="M6 18h12"></path><path d="M9 21h6"></path></svg></span>
+                <div><h3>Crypto wallets, watched read-only</h3><p>The app holds nothing but the address, and says what the wallet is worth with the converted figure honestly marked as an estimate.</p></div>
             </div>
         </div>
+    </section>
 
-        <div class="banksync">
+    <section id="privacy" class="privacy wrap">
+        <div class="privacy-card">
+            <div>
+                <h2>Your ledger is stored on your device. Full stop.</h2>
+                <p>The ledger and every document live in Fineza's own container on your iPhone, and travel only in your own device backup. Watching a crypto wallet sends that wallet's address to public blockchain services — nothing else goes anywhere.</p>
+            </div>
+            <ul class="checks">
+                <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>No account to create</li>
+                <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>No analytics, no trackers</li>
+                <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>No server of ours</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="banksync wrap">
+        <div class="banksync-card">
             <span class="badge">Written, not yet shipped</span>
-            <h2>Bank sync is on its way</h2>
-            <p>A sync engine for European banks — Revolut, BBVA and others through Enable Banking under PSD2 — is written and working in development: you sign in on your bank's own page, transactions are matched on the bank's own reference so a refresh corrects rather than duplicates, and a consent can be ended from Settings at any time.</p>
-            <p><b>It is not part of the app you can install today.</b> This page will say so, plainly, when that changes — nothing above depends on it.</p>
+            <p><b>Bank sync is on its way</b> — Revolut, BBVA and other European banks through Enable Banking under PSD2. It works in development and is not part of the app you can install today. This page will say so, plainly, when that changes.</p>
         </div>
+    </section>
 
-        <div class="privacy-note">
-            <b>Your ledger is stored on your device.</b> No account, no analytics, no server of ours. Watching a crypto wallet sends only that wallet's address to public blockchain services; everything else stays where you put it.
-        </div>
-
+    <section class="closing wrap">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="icon-192.png"><img src="icon-light-192.png" alt="" width="72" height="72"></picture>
+        <h2>Talk. Glance. Save.</h2>
+        <p class="lede">A finance app for people who'd rather talk than type.</p>
+        <a class="button" href="#">Download for iPhone</a>
         <p class="requires">Requires iPhone with iOS 26 or later.</p>
-    </div>
+    </section>
 
-    <div class="links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="support.html">Support</a>
-        <a href="terms.html">Terms of Use</a>
-        <a href="mailto:kozlovskyaid@icloud.com">kozlovskyaid@icloud.com</a>
-    </div>
+    <footer class="footer wrap">
+        <span>© 2026 Fineza</span>
+        <nav>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Use</a>
+            <a href="support.html">Support</a>
+            <a href="mailto:kozlovskyaid@icloud.com">kozlovskyaid@icloud.com</a>
+        </nav>
+    </footer>
+
+    <script>
+    (function () {
+        var demo = document.getElementById('demo');
+        if (!demo) return;
+        var status = document.getElementById('demo-status');
+        var amount = document.getElementById('demo-amount');
+        var currency = document.getElementById('demo-currency');
+        var merchant = document.getElementById('demo-merchant');
+        var cats = document.querySelectorAll('#demo-cats .cat');
+        var phrases = document.querySelectorAll('.phrase');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var timer;
+
+        function markCat(name) {
+            for (var i = 0; i < cats.length; i++) cats[i].classList.toggle('on', cats[i].dataset.cat === name);
+        }
+
+        function pick(button) {
+            clearTimeout(timer);
+            for (var i = 0; i < phrases.length; i++) phrases[i].setAttribute('aria-pressed', phrases[i] === button ? 'true' : 'false');
+
+            demo.classList.remove('is-parsed');
+            demo.classList.add('is-listening');
+            status.textContent = 'Listening';
+            amount.textContent = '0';
+            currency.textContent = 'EUR';
+            merchant.textContent = button.querySelector('.text').textContent;
+            markCat('Other');
+
+            timer = setTimeout(function () {
+                demo.classList.remove('is-listening');
+                demo.classList.add('is-parsed');
+                status.textContent = 'Heard — check it';
+                amount.textContent = button.dataset.amount;
+                currency.textContent = button.dataset.currency;
+                merchant.textContent = button.dataset.merchant;
+                markCat(button.dataset.cat);
+            }, reduced ? 300 : 1300);
+        }
+
+        for (var i = 0; i < phrases.length; i++) {
+            phrases[i].addEventListener('click', function () { pick(this); });
+        }
+    })();
+    </script>
 </body>
 </html>
