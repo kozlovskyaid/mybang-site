@@ -26,17 +26,16 @@
         <p>If you watch a wallet address, Fineza holds the address and nothing else — no keys, and no ability to move funds. To show the balance and its history, the address is sent to public blockchain services, and current prices are fetched from a public price service. A blockchain is public information; still, the address is the one piece of your information that leaves the device this way, and removing the watched account stops it.</p>
 
         <h2>Bank connections</h2>
-        <p><em>Bank sync is not part of the shipped app yet. This section describes how it works, so it can be read before choosing to use it when it arrives.</em></p>
-        <p>If you link a bank, Fineza uses Enable Banking, a licensed account information service provider, to reach it. You sign in on your bank's own page; Fineza does not see or store your banking password. The consent you grant lets Fineza read your account details, balances and transactions, and it expires on the date shown in the app. You can end it at any time from Settings → Banks, which also revokes it at the bank.</p>
+        <p>If you link a bank, Fineza uses Enable Banking, a licensed account information service provider, to reach it. You sign in on your bank's own page; Fineza does not see or store your banking password. The consent you grant lets Fineza read your account details, balances and transactions, and it expires on the date shown in the app. You can end it at any time from Settings → Linked banks, which also revokes it at the bank.</p>
 
         <h2>Your application credentials</h2>
-        <p>The Enable Banking application ID and private key you enter are held in this device's Keychain, marked so they remain on this device only. They are used to sign requests from the app to the bank API.</p>
+        <p>The Enable Banking application ID and private key you enter are held in this device's Keychain, marked so they remain on this device only and never move to another device, even through a backup. They are used to sign requests from the app to the bank API.</p>
 
         <h2>Voice entry</h2>
         <p>When you add an expense by speaking, the audio is transcribed by iOS on this device and the text is read on this device to work out the amount, merchant and category. The recording is used for that moment and is not kept.</p>
 
         <h2>Who else is involved</h2>
-        <p>Nobody, unless you use a feature that reaches out. Watching a wallet involves the public blockchain services and the price service described above. Linking a bank, when that ships, brings in your bank and Enable Banking as the provider that connects to it under PSD2; each handles your information under its own terms and its own regulatory obligations. Everything Fineza itself holds sits on your device.</p>
+        <p>Nobody, unless you use a feature that reaches out. Watching a wallet involves the public blockchain services and the price service described above. Linking a bank brings in your bank and Enable Banking as the provider that connects to it under PSD2; each handles your information under its own terms and its own regulatory obligations. Everything Fineza itself holds sits on your device.</p>
 
         <h2>Your choices</h2>
         <p>You can export your ledger to CSV, export a period's documents as an archive, erase all transactions, remove a watched wallet, remove your stored credentials, and disconnect any linked bank — all from within the app. Deleting the app removes the ledger and every document it stored on your device.</p>

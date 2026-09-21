@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linking a bank - Fineza</title>
+    <link rel="stylesheet" href="style.css">
+    <style>        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6; color: var(--ink); background: var(--bg); padding: 20px;
+        }
+        .container {
+            max-width: 800px; margin: 0 auto; background: var(--surface); padding: 40px;
+            border-radius: 16px; border: 1px solid var(--surface-edge);
+        }
+        h1 { font-size: 2em; margin-bottom: 10px; }
+        .subtitle { color: var(--muted); margin-bottom: 30px; }
+        h2 { font-size: 1.3em; margin-top: 30px; margin-bottom: 15px; }
+        p, li { color: var(--ink); margin-bottom: 12px; }
+        ul { padding-left: 20px; }
+        .faq-item { background: var(--top-wash); padding: 20px; border-radius: 10px; margin: 15px 0; }
+        .faq-item h3 { margin-bottom: 10px; font-size: 1.1em; color: var(--ink); }
+        .faq-item p { margin-bottom: 8px; }
+        .faq-item p:last-child { margin-bottom: 0; }
+        .contact-box {
+            background: var(--top-wash);
+            border: 1px solid var(--surface-edge);
+            padding: 30px; border-radius: 14px; margin: 30px 0; text-align: center;
+        }
+        .contact-box h2 { margin-top: 0; }
+        .contact-box p { color: var(--muted); }
+        .contact-box a {
+            display: inline-block; background: var(--accent); color: #fff;
+            padding: 12px 30px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; margin-top: 10px;
+        }
+        ol { padding-left: 22px; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--top-wash); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+        .note { color: var(--muted); font-size: 0.95em; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .footer {
+            margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--surface-edge);
+            color: var(--muted); font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Linking a bank</h1>
+        <p class="subtitle">Fineza for iOS — optional, and set up once</p>
+
+        <p>Fineza can bring in transactions from European banks — Revolut, BBVA and many others — through <a href="https://enablebanking.com">Enable Banking</a>, a licensed PSD2 account information service provider. Everything else in the app works without it.</p>
+        <p>There is no shared Fineza account behind this. You register your own free application with Enable Banking, under your own agreement with them, and give Fineza its two credentials. The app then talks to the bank's API directly from your iPhone: your account data goes from the bank to your device and never passes through any server run by the developer.</p>
+
+        <h2>1. Get your own Enable Banking application</h2>
+        <p class="note">Done once, in a few minutes. The same application serves every bank you link. Enable Banking's control panel changes from time to time, so the steps below describe what to do rather than which button to press.</p>
+        <ol>
+            <li>Create a free account at <a href="https://enablebanking.com">enablebanking.com</a> and open its control panel.</li>
+            <li>Register a new application in the <b>production</b> environment. Its restricted mode — which reads only the accounts you link yourself — is free.</li>
+            <li>Add this address to the application's allowed redirect URLs, character for character:<br><code>https://kozlovskyaid.github.io/fineza-site/auth.html</code><br>The same address is shown in the app with a Copy button. Enable Banking accepts only HTTPS here, so it points at a small page that hands the bank's answer straight back to Fineza on your phone; it stores and sends nothing.</li>
+            <li>Creating the application generates its private key — a <code>.pem</code> file your browser downloads. Keep it somewhere safe; you will paste it into the app in a moment.</li>
+            <li>Link your own bank accounts to the application in the control panel, as restricted mode requires. Only accounts linked this way can be read.</li>
+        </ol>
+
+        <h2>2. Give Fineza the credentials</h2>
+        <ol>
+            <li>In Fineza, open <b>Settings → Linked banks → Set up bank access</b>. The same steps are repeated there under “How to get these”.</li>
+            <li>Paste the <b>application ID</b>, and the <b>whole key file</b>, from the <code>BEGIN</code> line to the <code>END</code> line.</li>
+            <li>Tap <b>Check the key</b>. It signs a test token on the device — nothing is sent anywhere — so you know the pair works. Then tap <b>Save</b>.</li>
+        </ol>
+        <p class="note">Both are stored in the iPhone's Keychain, marked to stay on this device only: they never move to another device, even through a backup. They are used only to sign requests from the app to the bank API. <b>Remove credentials</b> on the same screen deletes them.</p>
+
+        <h2>3. Link a bank</h2>
+        <ol>
+            <li>Tap <b>Link a bank</b>, choose your country and your bank.</li>
+            <li>The bank's own sign-in page opens — in your browser, where the bank can hand off to its own app, or inside Fineza if you swipe the row. You sign in with the bank and approve read-only access. Fineza never sees your banking password.</li>
+            <li>The bank returns you to Fineza. For each account it shared, choose whether it becomes a new wallet, joins a wallet you already keep, or is ignored.</li>
+            <li>Transactions arrive. Refreshing again updates rows rather than duplicating them, because each one is matched on the bank's own reference. You can refresh by hand or turn on automatic refresh.</li>
+        </ol>
+        <p class="note">Access lasts as long as your bank allows — at most 90 days — after which the bank asks you to confirm again. <b>Disconnect</b> stops new transactions arriving; those already imported stay in your ledger.</p>
+
+        <h2>Questions</h2>
+        <div class="faq-item">
+            <h3>Does this cost anything?</h3>
+            <p>Enable Banking's restricted mode, reading only your own linked accounts, is free. Fineza charges nothing for it.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Can Fineza move money?</h3>
+            <p>No. The access is read-only: balances and transactions. Nothing in the app can make a payment or a transfer.</p>
+        </div>
+        <div class="faq-item">
+            <h3>“Check the key” fails.</h3>
+            <p>Usually the key was pasted without its first or last line, or the application ID belongs to a different application. Copy the whole <code>.pem</code> file again, including the <code>BEGIN</code> and <code>END</code> lines.</p>
+        </div>
+        <div class="faq-item">
+            <h3>The bank page does not return me to the app.</h3>
+            <p>Check that the redirect URL in the control panel matches the one above exactly — no extra slash or space. If the page stays open, tap <b>Open Fineza</b> on it.</p>
+        </div>
+
+        <div class="contact-box">
+            <h2>Stuck?</h2>
+            <p>Write and say which bank and which step.</p>
+            <a href="mailto:kozlovskyaid@icloud.com">Contact Support</a>
+        </div>
+
+        <div class="footer">
+            <p><a href="index.html">Home</a> | <a href="support.html">Support</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</body>
+</html>
